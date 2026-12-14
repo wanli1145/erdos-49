@@ -10,7 +10,7 @@ $$
 
 There are no other restrictions for the first assertion.
 
-1. For each $\varepsilon>0$, $f_T(N)-\pi(N)\ll_{\varepsilon,T}N^{0.558125+\varepsilon}$.
+1. For each $\varepsilon>0$, $f_T(N)-\pi(N)\ll_{\varepsilon,T}N^{73/150+\varepsilon}$.
 2. If in addition $T$ excludes all sufficiently large semiprimes $n=pq$ with $p\le q$ and $p>n^{0.475}$, including prime squares, then $f_T(N)=\pi(N)+C_T$ eventually, for a nonnegative integer $C_T$. Deleting a finite initial set of composites gives equality for every $N\ge2$.
 
 In particular, in assertion 2 all integers with at least three prime factors counted with multiplicity are allowed apart from (D). Compare [Yi Yu's restricted-cofactor preprint](https://zenodo.org/records/24706106), from which we take the threshold in (D). Our argument uses the separation estimates in Notes 1–2 to allow more general factorizations. No effective numerical value of $C_T$ is provided.
@@ -42,7 +42,7 @@ $$
 
 The prime count in the same units is $1+o(\ell^{-3})$. Hence every full cell has a deficit $\gg_H W/\ell^3$. In $(a,x]$ the entire upper half $(x/2,x]$ is available, so the deficits total at least a constant times $x/\log^3 x$. Boundary cells, bounded initial exceptions and the deletions of Note 2 together cost $O_T(x^{1-\kappa})$ with $\kappa=10^{-5}$. Thus all such blocks have negative weight beyond a fixed cutoff.
 
-By Note 5 all remaining positive weights together, apart from a bounded initial contribution, are $O_\varepsilon(N^{0.558125+\varepsilon})$. This proves assertion 1. For assertion 2 the last term of a sufficiently large short block would have to be $x=pq$, $p\le q$ primes, with $x/p\le x-\varphi(x)\le h<x^{0.525}$, contrary to $p\le x^{0.475}$. All blocks ending above some fixed $B$ then have negative weight.
+By Note 5 all remaining positive weights together, apart from a bounded initial contribution, are $O_\varepsilon(N^{73/150+\varepsilon})$. This proves assertion 1. For assertion 2 the last term of a sufficiently large short block would have to be $x=pq$, $p\le q$ primes, with $x/p\le x-\varphi(x)\le h<x^{0.525}$, contrary to $p\le x^{0.475}$. All blocks ending above some fixed $B$ then have negative weight.
 
 By the exact accounting of Note 5, the optimal total weight is obtained using only blocks ending at or below $B$. Their best collection can be followed by every prime above $B$. Its total weight is $C_T=f_T(B)-\pi(B)$. Deleting composites at or below $B$ leaves only negative-weight blocks and the primes. This proves assertion 2.
 

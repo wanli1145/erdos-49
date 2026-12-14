@@ -16,7 +16,7 @@ Here $a\ge2$. Every preceding selected prime $p$ has $p-1<a$, so $p\le a$. Every
 We will prove two statements, with absolute but unspecified lower cutoffs.
 
 1. A block ending at sufficiently large $x$ and satisfying $x^{0.525}\le h\le x/2$ has **negative** weight.
-2. The sum of positive weights from blocks with $h<x^{0.525}$ in any one chain up to $N$ is $O_\varepsilon(N^{0.558125+\varepsilon})$ for every $\varepsilon>0$. At large $x$ these blocks consist only of products of two primes, with multiplicity allowed.
+2. The sum of positive weights from blocks with $h<x^{0.525}$ in any one chain up to $N$ is $O_\varepsilon(N^{73/150+\varepsilon})$ for every $\varepsilon>0$. At large $x$ these blocks consist only of products of two primes, with multiplicity allowed.
 
 These leave open the large blocks $h>x/2$, the possibility of even one short positive block, and bounded initial cases.
 
@@ -60,19 +60,45 @@ For $x^{0.525}\le h<x^{1-\kappa/2}$, estimate (1) gives $k=o(h/\log x)$ since $Y
 
 ## 4. Short lengths
 
-If $h<x^{0.525}$, every prime factor exceeds $x^{0.475}/2$ and the product of three of them would exceed $x$ for large $x$. Therefore $d=1$ for the squarefree terms and the others are prime squares. Using the per-square estimate above without the harmonic sum gives
+If $h<x^{0.525}$, every prime factor exceeds $x^{0.475}/2$ and the product of three of them would exceed $x$ for large $x$. Therefore $d=1$ for the squarefree terms and the others are prime squares. The preceding lattice argument already suffices to get an exponent smaller than $0.57$. We sharpen it using a classical fractional-part estimate.
+
+Put $W=x^{1/3}$, $\delta=x^{-1/12}$. For the nonsquares write $n=pq$, $p>q$, with dyadic parameters $P\ge Q$ as before, so $PQ\asymp x$ and $Q\gg x^{0.475}$. Use a grid of side $W$ in $u=pq$, $v=(p-1)(q-1)$, now with cells open on the left and closed on the right. There are $O(h/W)$ visited cells because the two coordinates are nondecreasing and both lie in $[a,x]$.
+
+If two points in the same cell have $q\ge q'$, put $s=p+q=u-v+1$ and similarly $s'$ for the other point. Then
 
 $$
-k\ll h x^{-0.475/40}(\log x)^2+1+h/\sqrt x
-\ll h x^{-0.475/40}(\log x)^2.
+(p-q')(q-q')=u-u'-q'(s-s')\ll QW.
+$$
+
+For $P\ge4Q$ this gives $q-q'\ll QW/P\ll Q\delta$. For $P<4Q$ we have $Q\asymp\sqrt x$ and $p-q'\ge q-q'$, hence $q-q'\ll\sqrt{QW}\ll Q\delta$ as well.
+
+For a nonempty cell with $t<u\le t+W$, cover its integer $q$ coordinates by $(A,B]$ with $A$ one below the minimum and $B$ the maximum. Then $A,B\asymp Q$, $B-A\ll Q\delta$, and the number of points is bounded by
+
+$$
+\sum_{A<q\le B}\left(\left\lfloor\frac{t+W}{q}\right\rfloor-
+\left\lfloor\frac{t}{q}\right\rfloor\right).
+$$
+
+The main term is $O(W\delta)$. For each endpoint $T=t,t+W$ apply [van der Corput's sawtooth bound, Laugesen–Liu, Appendix A, Theorem 18](https://archive.ymsc.tsinghua.edu.cn/pacm_download/116/10564-ARKIV-2018-0056-0001-a008.pdf#page=33) to $F(z)=T/z$. Its second derivative is positive, monotone and comparable to $P/Q^2$ throughout this interval. Writing $\psi(y)=y-\lfloor y\rfloor-1/2$, the two rounding errors are bounded separately by
+
+$$
+\left|\sum_{A<q\le B}\psi(F(q))\right|\ll (B-A)(P/Q^2)^{1/3}+Q/\sqrt P+1
+\ll \delta(PQ)^{1/3}+Q/\sqrt P+1\ll x^{1/4}.
+$$
+
+The main term $W\delta$ has this same size. Thus counting cells and ranges and adding the $O(1+h/\sqrt x)$ squares gives
+
+$$
+k\ll (h/W)x^{1/4}(\log x)^2+1+h/\sqrt x
+\ll h x^{-1/12}(\log x)^2.
 $$
 
 A positive weight forces $\pi(x)-\pi(a)<k=o(h/\log x)$ uniformly. Fix endpoints $X\le x<2X$. Inside each such closed interval $[a,x]$ pack disjoint closed windows $[t,t+\sqrt t]$ with integer starts, beginning at $t=a$ and continuing at $\lfloor t+\sqrt t\rfloor+1$ while they fit. The first fits since $h\ge\sqrt x$, and the greedy packing gives $\gg h/\sqrt X$ windows. Each has $t\in[X/2,2X]$.
 
-At least half of these windows have $\pi(t+\sqrt t)-\pi(t)\le c\sqrt X/\log X$ for any sufficiently small fixed $c>0$ once $X$ is large. Otherwise summing over the disjoint windows contradicts the preceding little-oh estimate. Choose $c$ small enough for Järviniemi's Theorem 3.2 with exponent $1/2$, applied separately to starts in $[X/2,X]$ and $[X,2X]$. The windows from different blocks of this chain are disjoint too. The total number of these sparse windows is $O_\nu(X^{0.07+\nu})$ for any $\nu>0$. Hence $\sum h\ll_\nu X^{0.57+\nu}$ over these positive blocks. Multiplication by $X^{-0.475/40}(\log X)^2$ and dyadic summation give the asserted exponent
+At least half of these windows have $\pi(t+\sqrt t)-\pi(t)\le c\sqrt X/\log X$ for any sufficiently small fixed $c>0$ once $X$ is large. Otherwise summing over the disjoint windows contradicts the preceding little-oh estimate. Choose $c$ small enough for Järviniemi's Theorem 3.2 with exponent $1/2$, applied separately to starts in $[X/2,X]$ and $[X,2X]$. The windows from different blocks of this chain are disjoint too. The total number of these sparse windows is $O_\nu(X^{0.07+\nu})$ for any $\nu>0$. Hence $\sum h\ll_\nu X^{0.57+\nu}$ over these positive blocks. Multiplication by $X^{-1/12}(\log X)^2$ and dyadic summation give the asserted exponent
 
 $$
-0.57-0.475/40=0.558125.
+0.57-1/12=73/150.
 $$
 
 The disjointness is essential. This argument does not count every possible bad block in isolation.
