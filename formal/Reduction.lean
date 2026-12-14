@@ -176,3 +176,127 @@ theorem erdos49_square_obstruction :
   omega
 
 #print axioms erdos49_square_obstruction
+
+/-- On the primes and their squares the prime-window condition is also sufficient. -/
+theorem erdos49_restricted_squares :
+    (∀ (N : ℕ), 2 ≤ N → ∀ (A : Finset ℕ), (∀ (a : ℕ), a ∈ A → 1 ≤ a ∧ a ≤ N ∧ (a = 1 ∨ Nat.Prime a ∨ ∃ p, Nat.Prime p ∧ a = p^2)) → (∀ (a b : ℕ), a ∈ A → b ∈ A → a < b → Nat.totient a < Nat.totient b) → A.card ≤ Nat.primeCounting N) ↔ (∀ (p : ℕ), Nat.Prime p → ∃ q, Nat.Prime q ∧ p^2 - p < q ∧ q < p^2) := by
+  constructor
+  · intro h p hp
+    have h2 := hp.two_le
+    have hf : Nat.totient (p^2) = p * (p - 1) := by
+      simpa using Nat.totient_prime_pow_succ hp 1
+    have hn : ¬ Nat.Prime (p^2) := Nat.Prime.not_prime_pow (by decide)
+    have ha : 2 ≤ Nat.totient (p^2) := by
+      rw [hf]
+      have h1 : 1 ≤ p-1 := by omega
+      exact Nat.mul_le_mul h2 h1
+    have hp2 : 2 ≤ p^2 := le_trans ha (Nat.totient_le (p^2))
+    apply Classical.byContradiction
+    intro hno
+    have hs : ∀ q : ℕ, q ∈ Nat.primesLE (p^2) → q ≤ Nat.totient (p^2) := by
+      intro q hq
+      have hq' := Nat.mem_primesLE.mp hq
+      have hne : q ≠ p^2 := by
+        intro he
+        apply hn
+        rw [← he]
+        exact hq'.2
+      have hle := hq'.1
+      have hphi : Nat.totient (p^2) = p^2 - p := by
+        rw [hf, Nat.mul_sub_left_distrib, Nat.mul_one, pow_two]
+      apply le_of_not_gt
+      intro hgt
+      apply hno
+      exact ⟨q,hq'.2,by omega,by omega⟩
+    have hx : p^2 ∉ Nat.primesLE (p^2) := by
+      intro he
+      exact hn (Nat.mem_primesLE.mp he).2
+    have H := h (p^2) hp2 (insert (p^2) (Nat.primesLE (p^2)))
+    rw [Finset.card_insert_of_notMem hx, Nat.primesLE_card_eq_primeCounting] at H
+    have hc : Nat.primeCounting (p^2) + 1 ≤ Nat.primeCounting (p^2) := by
+      apply H
+      · intro x hxm
+        rcases Finset.mem_insert.mp hxm with he | hh
+        · subst x
+          exact ⟨by omega, le_rfl, Or.inr (Or.inr ⟨p,hp,rfl⟩)⟩
+        · have he := Nat.mem_primesLE.mp hh
+          exact ⟨he.2.pos, he.1, Or.inr (Or.inl he.2)⟩
+      · intro x y hxm hym hxy
+        rcases Finset.mem_insert.mp hxm with he | hh
+        · subst x
+          rcases Finset.mem_insert.mp hym with hy | hy
+          · omega
+          · have hu := (Nat.mem_primesLE.mp hy).1
+            omega
+        · have hpx := (Nat.mem_primesLE.mp hh).2
+          have h2x := hpx.two_le
+          rw [Nat.totient_prime hpx]
+          rcases Finset.mem_insert.mp hym with hy | hy
+          · subst y
+            have hle := hs x hh
+            omega
+          · rw [Nat.totient_prime (Nat.mem_primesLE.mp hy).2]
+            omega
+    omega
+  · intro windows N hN A hA hinc
+    have hchoice : ∀ x : ℕ, ∃ r, x ∈ A → Nat.Prime r ∧ Nat.totient x < r ∧ r ≤ max x 2 := by
+      intro x
+      by_cases hx : x ∈ A
+      · rcases (hA x hx).2.2 with he | hp | hs
+        · subst x
+          exact ⟨2,fun _ => ⟨Nat.prime_two,by decide,by decide⟩⟩
+        · exact ⟨x,fun _ => ⟨hp,Nat.totient_lt x hp.one_lt,le_max_left x 2⟩⟩
+        · obtain ⟨p,hp,he⟩ := hs
+          subst x
+          obtain ⟨q,hq,hl,hu⟩ := windows p hp
+          have hf : Nat.totient (p^2) = p * (p - 1) := by
+            simpa using Nat.totient_prime_pow_succ hp 1
+          rw [hf, Nat.mul_sub_left_distrib, Nat.mul_one, ← pow_two]
+          exact ⟨q,fun _ => ⟨hq,hl,by omega⟩⟩
+      · exact ⟨2,fun hh => False.elim (hx hh)⟩
+    obtain ⟨g,hg⟩ := Classical.axiomOfChoice hchoice
+    have hstep : ∀ x y : ℕ, x ∈ A → y ∈ A → x < y → g x < g y := by
+      intro x y hx hy hxy
+      have hx1 := (hA x hx).1
+      have hxg := (hg x hx).2.2
+      have hyg := (hg y hy).2.1
+      have hxy' := hinc x y hx hy hxy
+      have hpos := Nat.totient_pos.mpr hx1
+      have hmin : 2 ≤ Nat.totient y := by omega
+      have hgmin : 2 < g y := by omega
+      rcases (hA x hx).2.2 with h1 | hpx | hsx
+      · omega
+      · rw [Nat.totient_prime hpx] at hxy'
+        omega
+      · rcases (hA y hy).2.2 with h1 | hpy | hsy
+        · omega
+        · rw [Nat.totient_prime hpy] at hyg
+          omega
+        · obtain ⟨p,hp,ep⟩ := hsx
+          obtain ⟨q,hq,eq⟩ := hsy
+          subst x
+          subst y
+          have hpq : p < q := by
+            apply lt_of_not_ge
+            intro he
+            apply (not_le_of_gt hxy)
+            rw [pow_two,pow_two]
+            exact Nat.mul_le_mul he he
+          have hmul : p^2 ≤ Nat.totient (q^2) := by
+            have hf : Nat.totient (q^2) = q * (q - 1) := by
+              simpa using Nat.totient_prime_pow_succ hq 1
+            rw [hf,pow_two]
+            exact Nat.mul_le_mul (by omega) (by omega)
+          omega
+    rw [← Nat.primesLE_card_eq_primeCounting]
+    apply Finset.card_le_card_of_injOn g
+    · intro x hx
+      have h1 := (hA x hx).2.1
+      have h2 := (hg x hx).2.2
+      exact Nat.mem_primesLE.mpr ⟨by omega, (hg x hx).1⟩
+    · intro x hx y hy he
+      have h1 := hstep x y hx hy
+      have h2 := hstep y x hy hx
+      omega
+
+#print axioms erdos49_restricted_squares

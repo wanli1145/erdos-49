@@ -21,7 +21,7 @@ More precisely, if $L(b)$ is the strict maximum restricted to numbers $2^j p$ wi
 1. [Concentration on a single large prime factor](notes/01-concentration.md). A uniform elementary lattice estimate for two large prime factors, including factors of similar size. It applies even to nondecreasing totient chains.
 2. [Local density away from two slopes](notes/02-local.md). Separates prime and dyadic terms from a sparser remainder.
 3. [The reduction and second-order bound](notes/03-envelope.md). Counts disjoint dyadic intervals and uses the last selected dyadic term to compare the entire strict chain with the primes.
-4. [The exact local criterion](notes/04-exact.md). Lean checks the equivalence with the original upper bound and the necessary prime-square condition. The analytic estimates have no Lean certificate.
+4. [The exact local criterion](notes/04-exact.md). Lean checks the equivalence with the original upper bound and the necessary prime-square condition. It also proves this condition is sufficient when composites are restricted to prime squares. The analytic estimates have no Lean certificate.
 5. [Short blocks](notes/05-short-blocks.md). A sufficiently large block ending at $x$ cannot have positive weight when its interval length lies between $x^{0.525}$ and $x/2$. The contribution of shorter positive blocks in one chain is $O_\varepsilon(N^{73/150+\varepsilon})$.
 6. [Long blocks](notes/06-long-blocks.md). We obtain an unconditional stabilization result under two explicit exclusions. A separate conditional theorem gives the same short-block bound for the entire unrestricted excess assuming three prime-pair asymptotics.
 

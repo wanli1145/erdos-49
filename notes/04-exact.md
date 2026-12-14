@@ -17,6 +17,20 @@ Both implications are proved in [Reduction.lean](../formal/Reduction.lean). Here
 
 Checking singleton sets alone would leave longer composite chains untreated. The equivalence does not establish the local inequality. In particular the power-saving error from [Note 3](03-envelope.md) cannot be rounded away.
 
+## The obstruction is sufficient for a restricted alphabet
+
+With only $1$, primes and prime squares allowed, the assertion of exact maximality for every $N\ge2$ is **equivalent** to the prime-square window condition. The third Lean theorem verifies both directions.
+
+Here is the finer counting identity behind it. Write $E_2(N)$ for the number of primes $p\le\sqrt N$ with no prime in $I_p=(p^2-p,p^2)$. Then the strict maximum on this alphabet is exactly
+
+$$
+\pi(N)+E_2(N).
+$$
+
+Replace $1$ by $2$ if needed. A chosen square $p^2$ rules out every prime in $I_p$, since a preceding prime $q$ needs $q-1<\varphi(p^2)=p^2-p$. The windows are disjoint as $(p+1)^2-(p+1)>p^2$. So selecting a square with nonempty window costs at least one distinct prime. All empty-window squares can be selected together with all primes, since the squares have increasing totients and every earlier prime is compatible. This proves the identity. Only the equivalence, not this more detailed identity, is formalized.
+
+The Lean proof of sufficiency uses a direct injection. Send each prime to itself, $1$ to $2$, and a selected prime square to a prime from its window. If two squares $p^2<q^2$ occur, then $p^2\le q(q-1)$. The same ordering of representatives follows for mixed pairs from strict increase of totients. This is where allowing general composites would need a new argument.
+
 ## Verification
 
 The checked file imports two Mathlib modules and Lean. From the repository root, with Lean and Lake installed, run
@@ -28,4 +42,4 @@ lake exe cache get
 lake env lean Reduction.lean
 ~~~
 
-We used Lean 4.36.0 and Mathlib revision `fc4f59e577feb1a4956671bc04ac18aaaf8cd842` from a prebuilt dependency tree. The two declarations use only the standard axioms of propositional extensionality, classical choice and quotient soundness. Their proof terms were also checked using the MathResearch 2.0 verifier and replayed from the [certificate bundle](../formal/reduction-certificate.json). Its [replay result](../formal/reduction-replay.json) explicitly leaves the main goal unproved. The analytic estimates in Notes 1–3 are written arguments.
+We used Lean 4.36.0 and Mathlib revision `fc4f59e577feb1a4956671bc04ac18aaaf8cd842` from a prebuilt dependency tree. The three declarations use only the standard axioms of propositional extensionality, classical choice and quotient soundness. Their proof terms were also checked using the MathResearch 2.0 verifier and replayed from the [certificate bundle](../formal/reduction-certificate.json). Its [replay result](../formal/reduction-replay.json) explicitly leaves the main goal unproved. The analytic estimates in Notes 1–3 are written arguments.
