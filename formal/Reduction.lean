@@ -680,3 +680,58 @@ theorem erdos49_linked_blocks :
     exact byLength (N-a) N a rfl
 
 #print axioms erdos49_linked_blocks
+
+/-- It suffices to find one interval meeting no more of the block windows than its prime count. -/
+theorem erdos49_one_interval :
+    (∀ (N : ℕ), 2 ≤ N → ∀ (A : Finset ℕ), (∀ (a : ℕ), a ∈ A → 1 ≤ a ∧ a ≤ N) → (∀ (a b : ℕ), a ∈ A → b ∈ A → a < b → Nat.totient a < Nat.totient b) → A.card ≤ Nat.primeCounting N) ↔ (∀ (N a : ℕ), 2 ≤ a → a < N → ∀ (B : Finset ℕ), (∀ (x : ℕ), x ∈ B → a < x ∧ x ≤ N ∧ ¬ Nat.Prime x ∧ a ≤ Nat.totient x) → (∀ (x y : ℕ), x ∈ B → y ∈ B → x < y → Nat.totient x < Nat.totient y) → ∃ u v : ℕ, a ≤ u ∧ u < v ∧ v ≤ N ∧ Nat.primeCounting u + (B.filter (fun z => u < z ∧ Nat.totient z < v)).card ≤ Nat.primeCounting v) := by
+  constructor
+  · intro h N a ha haN B hB hi
+    refine ⟨a,N,le_rfl,haN,le_rfl,?_⟩
+    have hh := erdos49_reduction.mp h N a ha (le_of_lt haN) B hB hi
+    have hf := Finset.card_filter_le B (fun z => a < z ∧ Nat.totient z < N)
+    omega
+  · intro cut
+    apply erdos49_reduction.mpr
+    have byLength : ∀ h N a : ℕ, N - a = h → 2 ≤ a → a ≤ N →
+        ∀ B : Finset ℕ, (∀ x : ℕ, x ∈ B → a < x ∧ x ≤ N ∧ ¬ Nat.Prime x ∧ a ≤ Nat.totient x) →
+        (∀ x y : ℕ, x ∈ B → y ∈ B → x < y → Nat.totient x < Nat.totient y) →
+        Nat.primeCounting a + B.card ≤ Nat.primeCounting N := by
+      intro h
+      refine Nat.strongRecOn h ?_
+      intro len ih N a hlen ha haN B hB hi
+      rcases eq_or_lt_of_le haN with he | hlt
+      · have hb : B = ∅ := by
+          apply Finset.eq_empty_of_forall_notMem
+          intro z hz
+          have h := hB z hz
+          omega
+        simp [hb,he]
+      obtain ⟨u,v,hau,huv,hvN,hm⟩ := cut N a ha hlt B hB hi
+      have hl : Nat.primeCounting a + (B.filter (fun z => ¬ u < z)).card ≤ Nat.primeCounting u := by
+        apply ih (u-a) (by omega) u a rfl ha hau
+        · intro z hz
+          obtain ⟨hzB,hz'⟩ := Finset.mem_filter.mp hz
+          have hb := hB z hzB
+          exact ⟨hb.1,by omega,hb.2.2⟩
+        · intro p q hp hq
+          exact hi p q (Finset.mem_filter.mp hp).1 (Finset.mem_filter.mp hq).1
+      let C := B.filter (fun z => u < z)
+      have hr : Nat.primeCounting v + (C.filter (fun z => ¬ Nat.totient z < v)).card ≤ Nat.primeCounting N := by
+        apply ih (N-v) (by omega) N v rfl (by omega) hvN
+        · intro z hz
+          obtain ⟨hzC,hz'⟩ := Finset.mem_filter.mp hz
+          have hb := hB z (Finset.mem_filter.mp hzC).1
+          have hh := Nat.totient_lt z (by omega)
+          exact ⟨by omega,hb.2.1,hb.2.2.1,by omega⟩
+        · intro p q hp hq
+          exact hi p q (Finset.mem_filter.mp (Finset.mem_filter.mp hp).1).1
+            (Finset.mem_filter.mp (Finset.mem_filter.mp hq).1).1
+      have eq1 := Finset.card_filter_add_card_filter_not (s := B) (fun z => u < z)
+      have eq2 := Finset.card_filter_add_card_filter_not (s := C) (fun z => Nat.totient z < v)
+      unfold C at hr eq2
+      rw [Finset.filter_filter] at eq2
+      omega
+    intro N a ha haN B hB hi
+    exact byLength (N-a) N a rfl ha haN B hB hi
+
+#print axioms erdos49_one_interval

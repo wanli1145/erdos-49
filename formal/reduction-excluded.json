@@ -1,0 +1,34 @@
+{
+  "problem": {
+    "givens": [
+      "Tao (2024) proves an asymptotic upper bound even for nondecreasing chains. This does not establish the target. Never assume an unproved prime gap bound.",
+      "A useful strategy is to partition by selected primes. A chain of composites c1 < ... < ck forces omission of primes in (φ(c1),ck] when this is a contiguous block. Seek a sufficient local inequality, a way to prove it, or a direct proof.",
+      "For p prime, φ(p²)=p²−p. The exact statement requires a prime strictly between p²−p and p² for every prime p. This is a necessary condition and not known to be sufficient."
+    ],
+    "keywords": "Erdos 49 primes maximal strictly increasing Euler totient prime gaps",
+    "question": "For every integer N ≥ 2 and A ⊆ {1,...,N} on which the Euler totient is strictly increasing in the natural order, prove |A| ≤ π(N), or find a counterexample. The primes attain π(N). The target is exact, for every N.",
+    "target": "∀ (N : ℕ), 2 ≤ N → ∀ (A : Finset ℕ), (∀ (a : ℕ), a ∈ A → 1 ≤ a ∧ a ≤ N) → (∀ (a b : ℕ), a ∈ A → b ∈ A → a < b → Nat.totient a < Nat.totient b) → A.card ≤ Nat.primeCounting N",
+    "title": "Erdős #49 — exact maximality of the primes for strictly increasing totients"
+  },
+  "certificates": {
+    "Fact_16": {
+      "statement": "∀ (A : Finset ℕ),\n  (∀ (a b : ℕ), a ∈ A → b ∈ A → a < b → Nat.totient a < Nat.totient b) →\n  Disjoint A (A.biUnion (fun c => (Finset.Ioo (Nat.totient c) c).filter Nat.Prime))",
+      "proof": "intro A hmono\nrw [Finset.disjoint_left]\nintro p hpA hp\nsimp only [Finset.mem_biUnion, Finset.mem_filter, Finset.mem_Ioo] at hp\nrcases hp with ⟨c, hc, ⟨⟨hcp, hpc⟩, hpprime⟩⟩\nhave hlt := hmono p c hpA hc hpc\nrw [Nat.totient_prime hpprime] at hlt\nomega",
+      "dependencies": [],
+      "used_ids": [],
+      "imports": [
+        "Mathlib.Data.Nat.Totient",
+        "Mathlib.NumberTheory.PrimeCounting"
+      ],
+      "source_sha256": "cd14c8b243c3b9cb02b3e79b9c0523c6455331243e95a4df8d8216d4e2fd6624",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "lean_version": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+      "mathlib_revision": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+    }
+  },
+  "status": "paused"
+}

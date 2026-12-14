@@ -52,6 +52,7 @@ In particular $S(N)\le(2\log2+o(1))N/\log^2 N$. Except for finitely many terms, 
 14. [Exponential sums for short blocks](notes/14-short.md). Counting sums of two prime factors sharpens the short-block exponent to $74493/154900+\varepsilon$.
 15. [Averaging prime pairs](notes/15-pairs.md). A criterion for a strict decrease in the second-order coefficient and an unconditional saving of $cN/\log^K N$ below the full dyadic count for some fixed $K>2$.
 16. [Retaining all prime squares](notes/16-density.md). On a set of natural density one containing every prime square the excess is exactly the empty-window count. The deletion error improves to $O(N^{29/40})$.
+17. [A subinterval test and 3030 terms near an endpoint](notes/17-interval.md). Lean checks the equivalence. A separate computation and published prime-gap data force at least 3030 terms in $((\sqrt x-1)^2,x]$ in a minimal positive block ending at $10^{10}\le x\le4\cdot10^{18}$.
 
 ## Reproducible finite checks
 
@@ -71,6 +72,8 @@ $$
 $$
 
 with the inner maximum taken as zero if empty. This is the largest $\pi(\varphi(c_1))+k$ of a composite chain ending at $n$. The check requires it to be at most $\pi(n)$. The two endpoint calculations agree for every composite, with equality to $\pi(n)$ only at $4,9,25,121$ in this range. The algorithms share a totient sieve. These tests support implementation correctness only on the indicated finite range.
+
+The [separate automatic certificate](formal/reduction-excluded.json) proves that no prime strictly between a selected integer's totient and that integer can occur in the same chain. Its [kernel replay](formal/reduction-excluded-replay.json) checks that fact alone. This disjointness does not assign distinct omitted primes to distinct composites.
 
 The precise upper-bound target is in [problem.json](problem.json). Primes attain the lower bound since $\varphi(p)=p-1$. A statement in Lean syntax by itself does not certify the theorem.
 
