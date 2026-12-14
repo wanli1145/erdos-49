@@ -1,0 +1,14 @@
+*
+!.gitignore
+!README.md
+!problem.json
+!notes/
+!notes/*.md
+!formal/
+!formal/*.lean
+!formal/lean-toolchain
+!formal/lakefile.toml
+!checks/
+!checks/*.py
+!checks/*.cpp
+!checks/*.txt
