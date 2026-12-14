@@ -14,6 +14,10 @@ The criterion includes an empty prime interval when $k=1$. For $k>1$, the first 
 
 Conversely, remove any one term $c_j$. Match $c_i$ with $r_i$ for $i<j$ and with $r_{i-1}$ for $i>j$. Each representative lies strictly between the totient and the number. These distinct representatives also serve any further subchain. Hence even minimality under arbitrary term deletion follows. In particular **every minimal obstruction has excess exactly one**.
 
+### Checked equivalence
+
+[The Lean theorem erdos49_linked_blocks](../formal/Reduction.lean) proves that the original bound holds if and only if there is no block with excess one and these adjacent representatives of the prescribed ranks. The proof uses strong induction on $x-a$. A shortest violating window must contain its right endpoint as a selected term. Increasing $a$ or decreasing $x$ by one shows that the first totient equals $a$ and the excess is one. The two smaller windows on either side of each cut give the inequalities for the prime of rank $\pi(a)+i$. When there is just one selected composite the adjacency condition is vacuous. Ruling out those windows is still required. The remaining quantitative results below are written arguments.
+
 ## 2. A quantitative restriction on arbitrary positive blocks
 
 Take any set $T$ allowed by [Note 7](07-effective.md), with $B=10^7$, layers $2^j p$ bounded by $2^j\le V(n)$, and sparse remainder $R$. Write

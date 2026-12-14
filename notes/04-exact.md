@@ -71,4 +71,4 @@ lake exe cache get
 lake env lean Reduction.lean
 ~~~
 
-We used Lean 4.36.0 and Mathlib revision `fc4f59e577feb1a4956671bc04ac18aaaf8cd842` from a prebuilt dependency tree. The nine declarations use only the standard axioms of propositional extensionality, classical choice and quotient soundness. Their proof terms were also checked using the MathResearch 2.0 verifier and replayed from the [certificate bundle](../formal/reduction-certificate.json). Its [replay result](../formal/reduction-replay.json) explicitly leaves the main goal unproved. The analytic estimates in Notes 1–3 and 5–9 are written arguments.
+We used Lean 4.36.0 and Mathlib revision `fc4f59e577feb1a4956671bc04ac18aaaf8cd842` from a prebuilt dependency tree. The ten declarations use only the standard axioms of propositional extensionality, classical choice and quotient soundness. Their proof terms were also checked using the MathResearch 2.0 verifier and replayed from the [certificate bundle](../formal/reduction-certificate.json). Its [replay result](../formal/reduction-replay.json) explicitly leaves the main goal unproved. The analytic estimates in Notes 1–3 and 5–9 are written arguments.

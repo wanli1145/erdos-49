@@ -566,3 +566,117 @@ theorem erdos49_matching_necessary :
       omega
 
 #print axioms erdos49_matching_necessary
+
+/-- The exact bound excludes, and follows from excluding, linked blocks with unit excess. -/
+theorem erdos49_linked_blocks :
+    (∀ (N : ℕ), 2 ≤ N → ∀ (A : Finset ℕ), (∀ (a : ℕ), a ∈ A → 1 ≤ a ∧ a ≤ N) → (∀ (a b : ℕ), a ∈ A → b ∈ A → a < b → Nat.totient a < Nat.totient b) → A.card ≤ Nat.primeCounting N) ↔ (∀ (N a : ℕ), 2 ≤ a → a ≤ N → ∀ (B : Finset ℕ), (∀ (x : ℕ), x ∈ B → a < x ∧ x ≤ N ∧ ¬ Nat.Prime x ∧ a ≤ Nat.totient x) → (∀ (x y : ℕ), x ∈ B → y ∈ B → x < y → Nat.totient x < Nat.totient y) → N ∈ B → (∃ z : ℕ, z ∈ B ∧ Nat.totient z = a) → Nat.primeCounting a + B.card = Nat.primeCounting N + 1 → (∀ (x y : ℕ), x ∈ B → y ∈ B → x < y → (∀ z : ℕ, z ∈ B → z ≤ x ∨ y ≤ z) → ∃ r : ℕ, Nat.Prime r ∧ Nat.totient y < r ∧ r < x ∧ Nat.primeCounting r = Nat.primeCounting a + (B.filter (fun z => z ≤ x)).card) → False) := by
+  constructor
+  · intro h N a ha haN B hB hi _hN _hl he _hw
+    have hh := erdos49_reduction.mp h N a ha haN B hB hi
+    omega
+  · intro forbid
+    apply erdos49_reduction.mpr
+    have byLength : ∀ h N a : ℕ, N - a = h → 2 ≤ a → a ≤ N →
+        ∀ B : Finset ℕ, (∀ x : ℕ, x ∈ B → a < x ∧ x ≤ N ∧ ¬ Nat.Prime x ∧ a ≤ Nat.totient x) →
+        (∀ x y : ℕ, x ∈ B → y ∈ B → x < y → Nat.totient x < Nat.totient y) →
+        Nat.primeCounting a + B.card ≤ Nat.primeCounting N := by
+      intro h
+      refine Nat.strongRecOn h ?_
+      intro len ih N a hlen ha haN B hB hi
+      apply le_of_not_gt
+      intro bad
+      have hmono := Nat.monotone_primeCounting haN
+      have hp : B.Nonempty := Finset.card_pos.mp (by omega)
+      obtain ⟨t,ht⟩ := hp
+      have htB := hB t ht
+      have haN' : a < N := by omega
+      have hprev : Nat.primeCounting a + (B.erase N).card ≤ Nat.primeCounting (N-1) := by
+        apply ih (N-1-a) (by omega) (N-1) a rfl ha (by omega)
+        · intro x hx
+          obtain ⟨hne,hxB⟩ := Finset.mem_erase.mp hx
+          have hb := hB x hxB
+          exact ⟨hb.1, by omega, hb.2.2⟩
+        · intro x y hx hy
+          exact hi x y (Finset.mem_of_mem_erase hx) (Finset.mem_of_mem_erase hy)
+      have hpi := Nat.monotone_primeCounting (show N-1 ≤ N from by omega)
+      have hN : N ∈ B := by
+        apply Classical.byContradiction
+        intro hn
+        rw [Finset.erase_eq_of_notMem hn] at hprev
+        omega
+      rw [Finset.card_erase_of_mem hN] at hprev
+      have he : Nat.primeCounting a + B.card = Nat.primeCounting N + 1 := by omega
+      have hl : ∃ z : ℕ, z ∈ B ∧ Nat.totient z = a := by
+        apply Classical.byContradiction
+        intro hn
+        have hh : Nat.primeCounting (a+1) + B.card ≤ Nat.primeCounting N := by
+          apply ih (N-(a+1)) (by omega) N (a+1) rfl (by omega) (by omega) B
+          · intro x hx
+            have hb := hB x hx
+            have hne : Nat.totient x ≠ a := fun heq => hn ⟨x,hx,heq⟩
+            have hlt := Nat.totient_lt x (by omega)
+            exact ⟨by omega,hb.2.1,hb.2.2.1,by omega⟩
+          · exact hi
+        have hm := Nat.monotone_primeCounting (show a ≤ a+1 from by omega)
+        omega
+      apply forbid N a ha haN B hB hi hN hl he
+      intro x y hx hy hxy adj
+      have hxB := hB x hx
+      have hyB := hB y hy
+      have hlt := Nat.totient_lt y (by omega)
+      have hinc := hi x y hx hy hxy
+      have hleft : Nat.primeCounting a + (B.filter (fun z => z ≤ x)).card ≤ Nat.primeCounting x := by
+        apply ih (x-a) (by omega) x a rfl ha (by omega)
+        · intro z hz
+          obtain ⟨hzB,hzx⟩ := Finset.mem_filter.mp hz
+          have hb := hB z hzB
+          exact ⟨hb.1,hzx,hb.2.2⟩
+        · intro p q hp hq
+          exact hi p q (Finset.mem_filter.mp hp).1 (Finset.mem_filter.mp hq).1
+      have hright : Nat.primeCounting (Nat.totient y) + (B.filter (fun z => ¬ z ≤ x)).card ≤ Nat.primeCounting N := by
+        apply ih (N-Nat.totient y) (by omega) N (Nat.totient y) rfl (by omega) (by omega)
+        · intro z hz
+          obtain ⟨hzB,hzx⟩ := Finset.mem_filter.mp hz
+          have hb := hB z hzB
+          have hyz := (adj z hzB).resolve_left hzx
+          have hle : Nat.totient y ≤ Nat.totient z := by
+            rcases eq_or_lt_of_le hyz with hsame | hless
+            · rw [hsame]
+            · exact le_of_lt (hi y z hy hzB hless)
+          exact ⟨by omega, hb.2.1, hb.2.2.1, hle⟩
+        · intro p q hp hq
+          exact hi p q (Finset.mem_filter.mp hp).1 (Finset.mem_filter.mp hq).1
+      have hcard := Finset.card_filter_add_card_filter_not (s := B) (fun z => z ≤ x)
+      let k := Nat.primeCounting a + (B.filter (fun z => z ≤ x)).card
+      have hlo : Nat.primeCounting (Nat.totient y) < k := by
+        unfold k
+        omega
+      have hhi : k ≤ Nat.primeCounting x := hleft
+      let r := Nat.nth Nat.Prime (k-1)
+      have hr : Nat.Prime r := Nat.prime_nth_prime _
+      have hrank : Nat.primeCounting r = k := by
+        have h0 : Nat.primeCounting' r = k-1 := Nat.primeCounting'_nth_eq _
+        unfold Nat.primeCounting Nat.primeCounting'
+        rw [Nat.count_succ, ite_eq_left hr]
+        unfold Nat.primeCounting' at h0
+        omega
+      refine ⟨r, hr, ?_, ?_, hrank⟩
+      · apply lt_of_not_ge
+        intro hle
+        have hh := Nat.monotone_primeCounting hle
+        omega
+      · have hne : x ≠ r := by
+          intro heq
+          apply hxB.2.2.1
+          rw [heq]
+          exact hr
+        apply lt_of_not_ge
+        intro hle
+        have hh := Nat.monotone_primeCounting' (show x+1 ≤ r from by omega)
+        change Nat.primeCounting x ≤ Nat.primeCounting' (Nat.nth Nat.Prime (k-1)) at hh
+        rw [Nat.primeCounting'_nth_eq] at hh
+        omega
+    intro N a
+    exact byLength (N-a) N a rfl
+
+#print axioms erdos49_linked_blocks
