@@ -12,6 +12,8 @@ $$
 0\le f(N)-\pi(N)\le (2\log 2+o(1))\frac{N}{\log^2 N}.
 $$
 
+The second-order upper bound also holds for nondecreasing chains by Note 3, §5. The exact question concerns strict chains only.
+
 More precisely, if $L(b)$ is the strict maximum restricted to numbers $2^j p$ with $j\ge 1$ and $p$ an odd prime, the excess differs from $\max_{0\le b\le N}(L(b)-\pi(b))$ by $O(N^{1-10^{-5}})$. The proof gives an explicit formula for $L$ in terms of primes in dyadic intervals. The error can still contain a counterexample.
 
 ## Research notes
@@ -20,6 +22,25 @@ More precisely, if $L(b)$ is the strict maximum restricted to numbers $2^j p$ wi
 2. [Local density away from two slopes](notes/02-local.md). Separates prime and dyadic terms from a sparser remainder.
 3. [The reduction and second-order bound](notes/03-envelope.md). Counts disjoint dyadic intervals and uses the last selected dyadic term to compare the entire strict chain with the primes.
 4. [The exact local criterion](notes/04-exact.md). Lean checks the equivalence with the original upper bound and the necessary prime-square condition. The analytic estimates have no Lean certificate.
+5. [Short blocks](notes/05-short-blocks.md). A sufficiently large block ending at $x$ cannot have positive weight when its interval length lies between $x^{0.525}$ and $x/2$. The contribution of shorter positive blocks in one chain is $O_\varepsilon(N^{0.558125+\varepsilon})$.
+6. [Long blocks](notes/06-long-blocks.md). We obtain an unconditional stabilization result under two explicit exclusions. A separate conditional theorem gives the same short-block bound for the entire unrestricted excess assuming three prime-pair asymptotics.
+
+## Reproducible finite checks
+
+[Source](checks/check.cpp) · [Output](checks/result.txt)
+
+~~~sh
+c++ -std=c++17 -O2 checks/check.cpp -o check49
+./check49 10000000
+~~~
+
+For every $2\le N\le10^7$ the direct longest-increasing-subsequence calculation gives $f(N)=\pi(N)$. We also check the dyadic leaf formula against an independent strict subsequence calculation on the dyadic family. A prefix-maximum tree checks the local criterion by assigning each composite $n$ the score
+
+$$
+1+\max\big(\pi(\varphi(n)),\ \max_{m<n,\ m\ \mathrm{composite},\ \varphi(m)<\varphi(n)}\mathrm{score}(m)\big),
+$$
+
+with the inner maximum taken as zero if empty. This is the largest $\pi(\varphi(c_1))+k$ of a composite chain ending at $n$. The check requires it to be at most $\pi(n)$. The algorithms share a totient sieve. These tests support implementation correctness only on the indicated finite range.
 
 The precise upper-bound target is in [problem.json](problem.json). Primes attain the lower bound since $\varphi(p)=p-1$. A statement in Lean syntax by itself does not certify the theorem.
 
