@@ -32,6 +32,8 @@ In particular $S(N)\le(2\log2+o(1))N/\log^2 N$. Except for finitely many terms, 
 
 [Note 7](notes/07-effective.md) proves equality for every cutoff on a restricted set, using explicit prime estimates and a finite calculation. One example allows **every integer through ten million**, all primes, the complete layers $2p,4p,8p$, every even square, and further layers $2^j p$ up to an explicit growing threshold. On these sets, every maximum chain for $N\ge121$ consists of a maximum prefix through $121$ followed by all subsequent primes. The example ending at $121$ makes this threshold sharp. General composites outside the permitted set remain an obstruction to the original problem.
 
+[Note 9](notes/09-windows.md) uses the [published Oppermann computation of Sorenson and Webster](https://doi.org/10.1007/s40993-024-00589-4). Up to $N=4.97025\cdot10^{27}$, the primes remain maximal if we allow all integers through ten million, the indicated layers and **all perfect powers**. Another consequence excludes every singleton composite obstruction in that range. A violation requires at least two selected composites outside the base family in one of the cells $[m^2,m(m+1))$ or $[m(m+1),(m+1)^2)$. This uses external verification of prime intervals. Our unrestricted finite check is much smaller.
+
 ## Research notes
 
 1. [Concentration on a single large prime factor](notes/01-concentration.md). A uniform elementary lattice estimate for two large prime factors, including factors of similar size. It applies even to nondecreasing totient chains.
@@ -42,6 +44,7 @@ In particular $S(N)\le(2\log2+o(1))N/\log^2 N$. Except for finitely many terms, 
 6. [Long blocks](notes/06-long-blocks.md). We obtain an unconditional stabilization result under two explicit exclusions. A separate conditional theorem gives the same short-block bound for the entire unrestricted excess assuming three prime-pair asymptotics.
 7. [An effective theorem for every cutoff](notes/07-effective.md). Explicit assumptions, numerical margins and exact induction for the restricted set.
 8. [Deleting a sparse set of composites](notes/08-deletions.md). The deletions outside nearly balanced semiprimes and finite exceptions may be taken from any one prescribed dyadic layer.
+9. [Matching composites to primes around squares](notes/09-windows.md). Two finite-range results and a necessary pattern for any counterexample in that range.
 
 ## Reproducible finite checks
 
@@ -82,4 +85,4 @@ tectonic paper/erdos49.tex
 python3 paper/layout.py paper/erdos49.pdf output/pdf/erdos49.pdf
 ~~~
 
-The paper covers Notes 1–4. Notes 5–8 contain the interval arguments, the effective restricted result and the density-one theorem.
+The paper covers Notes 1–4. Notes 5–9 cover the interval arguments, density-one theorem, and effective restricted results.
