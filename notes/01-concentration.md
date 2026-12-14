@@ -6,11 +6,11 @@ $$
 \ll X(\log(2X))^2 Y^{-1/40}.
 $$
 
-Here and below all logarithms are natural. This estimate is uniform in $S$. The purpose is to treat even two nearly equal large factors without discarding every such integer. Compare the decomposition in [Tao, §§2–3](https://arxiv.org/abs/2309.02325).
+Unsubscripted logarithms are natural. $\log_2$ in these notes denotes the logarithm to base two. This estimate is uniform in $S$. The purpose is to treat even two nearly equal large factors without discarding every such integer. Compare the decomposition in [Tao, §§2–3](https://arxiv.org/abs/2309.02325).
 
 ## A lattice lemma
 
-Let $P\ge Q\ge 2$. Consider integer pairs $(p,q)$ in $[P,2P)\times[Q,2Q)$, with no primality requirement. Suppose their two coordinates
+Let $P\ge Q\ge 2$. Consider distinct integer pairs $(p,q)$ in $[P,2P)\times[Q,2Q)$, with no primality requirement. Suppose their two coordinates
 
 $$
 u=pq,\qquad v=(p-1)(q-1)

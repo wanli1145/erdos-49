@@ -4,9 +4,21 @@ For $N\ge 2$, let $f(N)$ be the largest size of a subset of $\{1,\ldots,N\}$ on 
 
 **Status — partial results.** This repository records an AI-assisted research investigation initiated by wanli1145. The proofs here are working mathematical arguments produced and checked with AI assistance. They have no peer review. No priority or solution of the exact conjecture is claimed.
 
+## Main estimate
+
+The working proof below gives the unrestricted strict bound
+
+$$
+0\le f(N)-\pi(N)\le (2\log 2+o(1))\frac{N}{\log^2 N}.
+$$
+
+More precisely, if $L(b)$ is the strict maximum restricted to numbers $2^j p$ with $j\ge 1$ and $p$ an odd prime, the excess differs from $\max_{0\le b\le N}(L(b)-\pi(b))$ by $O(N^{1-10^{-5}})$. The proof gives an explicit formula for $L$ in terms of primes in dyadic intervals. The error can still contain a counterexample.
+
 ## Research notes
 
 1. [Concentration on a single large prime factor](notes/01-concentration.md). A uniform elementary lattice estimate for two large prime factors, including factors of similar size. It applies even to nondecreasing totient chains.
+2. [Local density away from two slopes](notes/02-local.md). Separates prime and dyadic terms from a sparser remainder.
+3. [The reduction and second-order bound](notes/03-envelope.md). Counts disjoint dyadic intervals and uses the last selected dyadic term to compare the entire strict chain with the primes.
 
 The precise upper-bound target is in [problem.json](problem.json). Primes attain the lower bound since $\varphi(p)=p-1$. A statement in Lean syntax by itself does not certify the theorem.
 
