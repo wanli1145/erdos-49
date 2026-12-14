@@ -16,7 +16,7 @@ $$
 
 The second-order upper bound also holds for nondecreasing chains by Note 3, §5. The exact question concerns strict chains only.
 
-More precisely, if $L(b)$ is the strict maximum restricted to numbers $2^j p$ with $j\ge 1$ and $p$ an odd prime, the excess differs from $\max_{0\le b\le N}(L(b)-\pi(b))$ by $O(N^{1-10^{-5}})$. The proof gives an explicit formula for $L$ in terms of primes in dyadic intervals. The error can still contain a counterexample.
+More precisely, if $L(b)$ is the strict maximum restricted to numbers $2^j p$ with $j\ge 1$ and $p$ an odd prime, the excess differs from $\max_{0\le b\le N}(L(b)-\pi(b))$ by $O(N^{29/40})$ according to [Note 13](notes/13-reduction.md), improving the $O(N^{1-10^{-5}})$ in the six-page paper. The proof gives an explicit formula for $L$ in terms of primes in dyadic intervals. The error can still contain a counterexample.
 
 ## Keeping a set of density one
 
@@ -48,6 +48,9 @@ In particular $S(N)\le(2\log2+o(1))N/\log^2 N$. Except for finitely many terms, 
 10. [Minimal failures and sparse extensions](notes/10-obstructions.md). In the family of Note 7 augmented with every prime square, the excess equals the number of empty prime-square windows through the cutoff.
 11. [Odd integers near totient ratio one half](notes/11-odd.md). Uniformly for $2\le T\le X$ there are $O(X/\sqrt T)$ odd integers through $X$ with $|2\varphi(n)/n-1|\le1/T$.
 12. [Sparse chains in shorter intervals](notes/12-horizontal.md). Off the prime and dyadic families the upper density is $(1/2+o(1))/\log X$ on intervals of length at least $X^{2/3+\varepsilon}$, regardless of the span of the totients.
+13. [A sharper dyadic reduction](notes/13-reduction.md). The unrestricted excess differs from the running dyadic excess by $O(N^{29/40})$.
+14. [Exponential sums for short blocks](notes/14-short.md). Counting sums of two prime factors sharpens the short-block exponent to $74493/154900+\varepsilon$.
+15. [Averaging prime pairs](notes/15-pairs.md). A criterion for a strict decrease in the second-order coefficient and an unconditional saving of $cN/\log^K N$ below the full dyadic count for some fixed $K>2$.
 
 ## Reproducible finite checks
 
