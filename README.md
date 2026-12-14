@@ -46,6 +46,8 @@ In particular $S(N)\le(2\log2+o(1))N/\log^2 N$. Except for finitely many terms, 
 8. [Deleting a sparse set of composites](notes/08-deletions.md). The deletions outside nearly balanced semiprimes and finite exceptions may be taken from any one prescribed dyadic layer.
 9. [Matching composites to primes around squares](notes/09-windows.md). Two finite-range results and a necessary pattern for any counterexample in that range.
 10. [Minimal failures and sparse extensions](notes/10-obstructions.md). In the family of Note 7 augmented with every prime square, the excess equals the number of empty prime-square windows through the cutoff.
+11. [Odd integers near totient ratio one half](notes/11-odd.md). Uniformly for $2\le T\le X$ there are $O(X/\sqrt T)$ odd integers through $X$ with $|2\varphi(n)/n-1|\le1/T$.
+12. [Sparse chains in shorter intervals](notes/12-horizontal.md). Off the prime and dyadic families the upper density is $(1/2+o(1))/\log X$ on intervals of length at least $X^{2/3+\varepsilon}$, regardless of the span of the totients.
 
 ## Reproducible finite checks
 
