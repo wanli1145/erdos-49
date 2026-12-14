@@ -1,0 +1,193 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb,amsthm,geometry,hyperref}
+\geometry{left=29mm,right=29mm,top=28mm,bottom=27mm}
+\hypersetup{hidelinks,pdftitle={A dyadic reduction for increasing totient chains},pdfauthor={wanli1145 research repository}}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\newcommand{\D}{\mathcal D}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ph}{\varphi}
+\newcommand{\card}{\mathop{\rm card}}
+\newcommand{\titleline}[1]{{\bfseries\Large #1\par}\smallskip}
+\newcommand{\step}[1]{\par\smallskip\textbf{#1}\quad}
+\begin{document}
+\linespread{1.12}\selectfont
+{\fontsize{23}{27}\selectfont\bfseries A dyadic reduction for increasing\\ totient chains\par}
+\smallskip
+{\normalsize\sffamily Research note on Erd\H{o}s problem 49 \hfill 15 December 2026\par}
+\medskip
+\textbf{Abstract.} Let $f(N)$ be the maximum length of a strictly increasing subsequence of
+$\ph(1),\ldots,\ph(N)$. We give an argument reducing the excess $f(N)-\pi(N)$, up to a power-saving error, to a count of disjoint dyadic intervals indexed by odd primes. It gives a second-order upper bound even if equal totients are allowed. The exact assertion $f(N)=\pi(N)$ for every $N\ge2$ remains open in this work.
+
+\step{1. Statements.}
+Write $M(N)$ for the analogous maximum when ties are allowed. Put
+\[
+ \D=\{2^j p:j\ge1,\ p\text{ an odd prime}\},\qquad D(y)=\#(\D\cap[1,y]).
+\]
+Let $L(y)$ denote the strict maximum on $\D\cap[1,y]$, where $L(0)=0$. All cutoffs in maxima are integers. Logarithms are natural unless the base is specified.
+
+\medskip
+\hrule
+\medskip
+\textbf{Main estimates.} Let $\kappa=10^{-5}$. As $N$ grows,
+\begin{align}
+0&\le f(N)-\pi(N)-\max_{0\le b\le N}(L(b)-\pi(b))\ll N^{1-\kappa},\tag{1}\\
+\pi(N)&\le f(N)\le M(N)\le D(N)+O(N^{1-\kappa})\notag\\
+&\hspace{35mm}=\pi(N)+(2\log 2+o(1))N/\log^2 N.\tag{2}
+\end{align}
+\hrule
+\medskip
+
+Tao [1] proved $M(N)\le\pi(N)+O(N(\log\log N)^5/\log^2 N)$. His analysis identified the exceptional roles of $1$ and $1/2$ as values of $\ph(m)/m$, and the role of $\D$ in the second-order term. We use these observations throughout. Yu [4] considers stabilization on restricted sets of cofactors.
+
+The argument has three steps. We count pairs of large prime factors in a thin grid, isolate the two exceptional slopes on intervals of length $X^{0.98}$, and compare the terms of a chain with primes and dyadic intervals on different sides of its last selected member of $\D$.
+
+\step{Scope of verification.}
+This is an AI-assisted working paper circulated for review. The analytic estimates are written proofs without peer review or formal certification. The repository contains separate Lean proofs of an equivalent formulation of the exact question and two implications concerning prime squares, described on page 6.
+
+\newpage
+\titleline{2. A grid estimate for the two largest factors}
+\textbf{Lemma 1.} Suppose $P\ge Q\ge2$. Take distinct integer pairs $(p,q)$ in $[P,2P)\times[Q,2Q)$ that can be ordered with both $u=pq$ and $v=(p-1)(q-1)$ nondecreasing. Their number is $O(PQ^{1-1/40})$.
+
+\textit{Proof.} Assume $Q$ large and put $K=\lfloor Q^{1/20}\rfloor$, $r=P/Q$, $w=P/K$. Partition the $(u,v)$ plane into half-open squares of side $w$. Each cell index is nondecreasing and takes $O(QK)$ values. Thus $O(QK)$ cells suffice.
+
+Fix a cell with $t\le u<t+w$, so $t\asymp PQ$. The sum $p+q=u-v+1$ ranges over an interval of length $2w$. Since $|p-t/q|\le w/Q$, the values of $g(q)=q+t/q$ are confined to an interval of length at most $3w$. On $[Q,2Q]$,
+\[
+ g''(q)=2t/q^3\asymp P/Q^2.
+\]
+On either side of the minimum, the variation over length $s$ is $\gg Ps^2/Q^2$ by integration. The possible $q$ therefore lie in at most two intervals of length $O(Q/\sqrt K)$ each. For $r\ge K$, each $q$ permits $O(r/K)$ integers $p$, giving $O(P/K^{3/2})$ points in the cell.
+
+For $1\le r<K$, each $q$ permits at most one $p$. It requires $\|F(q)\|\le r/K$ where $F(z)=t/z$ and the norm denotes distance to the nearest integer. Call $q$ bad if $\|hF'(q)\|\le K^{-5}$ for some $1\le h\le K^2$. For fixed $h$, the function $hF'$ has range of length $O(hr)$ and derivative $\asymp hr/Q$. Each relevant integer contributes an interval of length $O(Q/(hrK^5))$. Hence the bad count is
+\[
+ \ll\sum_{h\le K^2}(hr+Q/K^5)\ll K^5+Q/K^3.
+\]
+At a good starting integer $q$, Dirichlet approximation gives coprime $a,h$ with $h\le K^5$ and $|hF'(q)-a|\le K^{-5}$. Goodness gives $h>K^2$. For $0\le j<h$ in the same interval,
+\[
+ F(q+j)=F(q)+ja/h+O(K^{-5}+K^{11}/Q).
+\]
+A full run samples a translated grid of mesh $1/h$ up to this error. Since $Q\ge K^{20}$, at most $O(1+hr/K)=O(hr/K)$ grid points pass the distance test.
+
+Scan each interval from the left. Charge bad starts individually and good starts by a full run, advancing past it. Charge any incomplete last run trivially. The cell contributes
+\[
+ \ll (Q/\sqrt K+1)r/K+K^5+Q/K^3\ll P/K^{3/2}.
+\]
+Multiplying by $O(QK)$ proves the lemma. \hfill$\square$
+
+\newpage
+\titleline{3. Separating the two exceptional slopes}
+Throughout pages 3 and 4 fix a chain on $(X,2X]$ with nondecreasing totients. Put
+\[
+ \rho(n)=\ph(n)/n,\quad \ell=\log X,\quad \eta=1/2000,\quad W=X^{0.98}.
+\]
+Partition from the left into intervals of length $W$ and a final remainder.
+
+\textbf{Lemma 2.} After deleting $O(X^{1-\kappa})$ terms, including the remainder, each cell consists entirely of primes, consists entirely of elements of $\D$, or contains at most $0.55W/\ell$ terms.
+
+\step{Large second factor.}
+Delete all $n$ divisible by some $s^e>X^\eta$ with $s$ prime and $e\ge2$. The cost is $O(X^{1-\eta/2}\ell)$ by summing $2X/s^e$ and bounding the tail for each $e\le\log_2(2X)$ by the integral test. If the two largest prime factors exceed $X^\eta$, write $n=dpq$ with $p>q>X^\eta$. Now $(d,pq)=1$, so $n/d=pq$ and $\ph(n)/\ph(d)=(p-1)(q-1)$. In dyadic ranges $p\asymp P$, $q\asymp Q$ with $P\ge Q>X^\eta/2$, apply Lemma 1 for each $d\le2X/(PQ)$. This removes
+\[
+ O(X^{1-\eta/40}\ell^2)=O(X^{1-\kappa})
+\]
+terms. Here each dyadic range is of the form $[P,2P)$. Write remaining terms as $n=mp$, with $p$ the largest prime factor, so every prime in $m$ is at most $X^\eta$.
+
+\step{Thin cells.}
+Discard cells with a span of selected totients exceeding $X^{0.99}$. These spans sum to at most $2X$, giving cost $O(X^{0.99})$. Within each remaining cell, $\rho(n)$ ranges over an interval of length at most $4X^{-0.01}$.
+
+\step{Small cofactors.}
+If $m\le X^{4\eta}$ then $p>m$ and $|\rho(n)-\rho(m)|\le X^{-1+4\eta}$. Two different ratios of such cofactors differ by at least $X^{-8\eta}$. Thus they have one ratio per cell. Each ratio fixes the set $R$ of prime divisors. Indeed, cancel common factors in the products $\prod_{s\in R}(s-1)/s$ and consider the largest remaining prime. By geometric series the reciprocal mass of the class is $\prod_{s\in R}(s-1)^{-1}$, at most $1/2$ except at $m=1$ and $m=2^j$, $j\ge1$ [1, Lemma 2.1].
+
+For any other class in $(t,t+W]$, the short-interval prime number theorem [2, Corollary 1.3] bounds the small-cofactor count by
+\[
+ \sum_m\big(\pi((t+W)/m)-\pi(t/m)\big)
+ \le\left(\frac{1}{2(1-4\eta)}+o(1)\right)\frac W\ell.
+\]
+Indeed $W/m$ is between $(t/m)^{0.9}$ and $(t/m)^{0.99}$, uniformly in this sum.
+
+\newpage
+\titleline{4. Controlling the other cofactors}
+\textbf{Near the two slopes.} If a cell contains an exceptional small cofactor then $|\rho(n)-b|\le6X^{-0.01}$ there for $b=1$ or $1/2$. To delete $m>X^{4\eta}$ in this band globally, factor $n=du$ with $(d,u)=1$, $X^\eta\le d\le X^{2\eta}$. Indeed each full prime power of $m$ has size at most $X^\eta$. Multiply full powers until first reaching $X^\eta$. If $p\mid m$, do this in $n$ instead, since all its full prime powers then satisfy the same bound.
+
+For fixed $u\le2X^{1-\eta}$, Mertens' product estimate gives $\rho(u)\gg1/\ell$. Thus $\rho(d)$ lies in an interval of length $O(\ell X^{-0.01})$ for each $b$. This is less than the separation $X^{-4\eta}$, so there is only one possible radical. For $k$ distinct prime factors, $k!\le2X$ gives $k=O(\ell/\log\ell)$. The number of possible exponent vectors is at most $\binom{\lfloor\log_2(2X)\rfloor}{k}=X^{o(1)}$. The cost over all $u$ is $O(X^{1-\eta+o(1)})$.
+
+\step{In other cells.}
+We prove the uniform bound $o(W/\ell)$ for large cofactors in one cell. Set $U=\exp(\ell^{0.6})$ and $B=\ell^{12}$. Each divisor $d\le W$ costs at most $2W/d$ multiples.
+
+If $\Omega(n)\ge\ell^{0.3}$, take the smallest $k=\lfloor\ell^{0.3}/4\rfloor$ prime factors with multiplicities. Their product $d$ is at most $(2X)^{1/4}$ by averaging logarithms. The Euler product and Mertens' bound give a count at most
+\[
+2W(3/2)^{-k}\sum_{d\le2X}(3/2)^{\Omega(d)}/d\ll W(3/2)^{-k}\ell^2.
+\]
+Multiples of prime squares $s^2$ with $s>U$ cost $O(W/U+\sqrt X)$.
+
+For the remaining terms the product of factors up to $U$ is at most $\exp(\ell^{0.9})=X^{o(1)}$. A large $m$ has at least three distinct prime factors above $U$. Denote the first three by $p_1<p_2<p_3$. If both successive ratios are at most $B$, the product $p_1 p_2 p_3$ is below $W$ and the cost is, with sums over primes,
+\[
+ \ll W\sum_{U<s\le X^\eta}\frac1s\left(\sum_{s<r\le sB^2}\frac1r\right)^2
+ \ll W(\log\ell)^3\ell^{-1.2}=o(W/\ell)
+\]
+by dyadic summation of Chebyshev's bound and Mertens' theorem.
+
+Otherwise take $s=p_i$ with $p_{i+1}>Bs$, $i\le2$. Let $d=us$ be the product through $s$, including multiplicities. Then $s\nmid u$, $d\le X^{2\eta+o(1)}$, and $|\rho(n)-\rho(u)(1-1/s)|\ll\ell/(Bs)$. Fix $u$ and $P\le s<2P$. The function $\rho(u)(1-1/s)$ has derivative $\gg1/(\ell P^2)$ in $s$, so the allowed interval for $\rho(n)$ gives
+\[
+ \sum_{\text{possible }s}1/s\ll P^{-1}+\ell P X^{-0.01}+\ell^2/B.
+\]
+Multiply by $2W/u$ and sum over $u\le2X$ and the $O(\ell)$ dyadic ranges meeting $(U,X^\eta]$. This costs $O(W\ell^2(U^{-1}+\ell X^{\eta-0.01}+\ell^2/B))=o(W/\ell)$, completing Lemma 2.
+
+\newpage
+\titleline{5. Counting by dyadic intervals}
+For $n=2^jp\in\D$ associate $J_n=(2\ph(n),n]=(2^j(p-1),2^jp]$. These intervals are disjoint or nested. Containment reverses the order of left endpoints or makes them equal. A strict chain is therefore a disjoint collection. Call an interval with no proper descendant a leaf. Every interval contains a leaf, and proper descendants have smaller right endpoints. Hence $L(y)$ counts all leaves ending by $y$. Any disjoint collection ending in $(u,v]$ has size at most $L(v)-L(u)+1$, since at most one chosen interval extends across $u$.
+
+\step{Local comparisons.}
+On a full cell $(t,t+W]$ from Lemma 2, the prime count is $(1+o(1))W/\ell$. The first five dyadic layers contribute $(31/32+o(1))W/\ell$ by [2]. A nonleaf there requires primes $p,2^dp-a$ for fixed $1\le d\le4$ and odd $1\le a<2^d$. The upper-bound sieve [3, Theorem 2.5] gives $O(W/\ell^2)$ for each pair of forms. Translation leaves the determinant and residue counts unchanged. These forms are primitive and admissible. Thus the leaf count is at least $(31/32-o(1))W/\ell$.
+
+Restrict one strict chain to dyadic ranges $(N/2^{j+1},N/2^j]$ and apply Lemma 2 on each, ignoring bounded small arguments. The total cost is $O(N^{1-\kappa})$. Write $C(u,v)$ for the remaining count in $(u,v]$. With this same additive error, uniformly in the endpoints,
+\[
+\begin{array}{ll}
+ C(u,v)\le L(v)-L(u) & \text{if no prime is selected there},\\
+ C(u,v)\le\pi(v)-\pi(u)& \text{if no member of }\D\text{ is selected there},\\
+ C(u,v)\le0.6(\pi(v)-\pi(u)) & \text{if neither type occurs}.
+\end{array}
+\]
+Indeed the sparse case fits all three budgets. Pure cells are paid for directly, with at most one extra per dyadic-family cell. There are $O(1+N^{0.02})$ cells, and cutting at endpoints costs $O(1+N^{0.98})$. Also $L(y)\ge(0.9+o(1))\pi(y)$ by the first five layers.
+
+\step{The last dyadic term.}
+Start with a chain of length $f(N)$. After deletions let $b$ be the last member of $\D$ and $a$ the last prime before $b$, using zero for absent endpoints and $a=0$ when $b=0$. If $a>0$ then $a\le\ph(b)<b/2$. No member of $\D$ occurs in $(a,2a]$ since its totient would be at most $a-1$. No prime occurs there either. By [1, Theorem 1.1],
+\[
+ C(0,2a)\le f(a)+0.6(\pi(2a)-\pi(a))+O(N^{1-\kappa})
+ \le L(2a)+O(N^{1-\kappa}),
+\]
+as $1.6<1.8$, by the prime number theorem, with bounded $a$ absorbed and $f(0)=0$. Use the first comparison on $(2a,b]$ and the second on $(b,N]$. This gives the upper bound in (1). For the lower bound append all primes above $b$ to a longest dyadic chain up to $b$.
+
+\newpage
+\titleline{6. The second-order estimate and the exact question}
+For nondecreasing chains use Lemma 2 again. For a full cell $(t,t+W]$ put $u=\log t$ and $J=\lfloor 3\log_2 u\rfloor$. In units of $W/u$, the first $J$ layers of $\D$ alone contribute
+\[
+ \sum_{j=1}^J\frac{2^{-j}}{1-j(\log2)/u}+o(u^{-2})
+ =1+\frac{2\log 2}{u}+O(u^{-2}).
+\]
+Here [2, Corollary 1.3] applies to lengths $W/2^j$ and the truncation tail has mass $O(u^{-3})$. This exceeds the local prime count $1+o(u^{-2})$ in the same units. Thus every case of Lemma 2 is bounded by the available dyadic terms. Summing and restoring deletions yields $M(N)\le D(N)+O(N^{1-\kappa})$.
+
+Now $D(N)=\sum_{1\le j\le\log_2 N}\pi(N/2^j)+O(\log N)$. Truncate at $(\log_2 N)/2$ with error $O(\sqrt N)$ and use $\pi(t)=t/\log t+t/\log^2t+O(t/\log^3t)$. Since $\sum_{j\ge1} j/2^j=2$ and $\sum_{j\ge1} j^2/2^j=6$, the expansion gives (2).
+
+\step{What an exact proof needs.}
+For $2\le a\le N$, consider a strict chain of composites in $(a,N]$ whose totients are all at least $a$. Exact maximality is equivalent to every such chain having length at most $\pi(N)-\pi(a)$. Necessity follows by prepending primes through $a$. For sufficiency, induct on $N$, removing the endpoint when $N$ is prime. Otherwise split at the last selected prime, using $2$ if none is selected. The prefix obeys induction and the composite suffix obeys the local condition. The base $N=2$ uses $\ph(1)=\ph(2)$.
+
+Taking only $p^2$ forces a prime in $(p^2-p,p^2)$ for every prime $p$. If the only permitted composites are prime squares this condition also suffices, since those windows are disjoint. The repository verifies these three statements in Lean. Neither (1) nor (2) excludes an excess of one.
+
+\medskip
+{\bfseries References and verification material\par}
+\small
+[1] T. Tao. \href{https://doi.org/10.1007/s44007-024-00115-z}{Monotone nondecreasing sequences of the Euler totient function}. \textit{La Matematica} 3 (2024), 793--820. \href{https://arxiv.org/abs/2309.02325}{arXiv:2309.02325}.
+
+[2] L. Guth and J. Maynard. \href{https://arxiv.org/abs/2405.20552}{New large value estimates for Dirichlet polynomials}. Corollary 1.3. \href{https://arxiv.org/abs/2405.20552}{arXiv:2405.20552}.
+
+[3] K. Ford. \href{https://ford126.web.illinois.edu/sieve2023.pdf}{Sieve methods}. Lecture notes, Spring 2023, Theorem 2.5.
+
+[4] Y. Yu. \href{https://zenodo.org/records/24706106}{Erd\H{o}s problem 49: Stabilization of strictly totient-increasing chains on a restricted family}. Preprint, 2026. DOI 10.5281/zenodo.24706106.
+
+\medskip
+\href{https://github.com/wanli1145/erdos-49}{\texttt{github.com/wanli1145/erdos-49}} \quad Proof notes, Lean files, verification records and finite tests. The project was initiated by wanli1145. Derivation, drafting and computational checks used AI assistance.
+\end{document}

@@ -4,6 +4,8 @@ For $N\ge 2$, let $f(N)$ be the largest size of a subset of $\{1,\ldots,N\}$ on 
 
 **Status — partial results.** This repository records an AI-assisted research investigation initiated by wanli1145. The proofs here are working mathematical arguments produced and checked with AI assistance. They have no peer review. No priority or solution of the exact conjecture is claimed.
 
+[Read the six-page working paper](output/pdf/erdos49.pdf) · [TeX source](paper/erdos49.tex) · [Lean proofs](formal/Reduction.lean)
+
 ## Main estimate
 
 The working proof below gives the unrestricted strict bound
@@ -52,3 +54,14 @@ The precise upper-bound target is in [problem.json](problem.json). Primes attain
 - [Public computation log](https://thsis.org/board/1167) reports equality through $4.2\cdot10^9$. This is an external report which we have not independently reproduced.
 
 This is a targeted literature check through 2026-12-15 (China time). It cannot exclude unpublished work or establish novelty.
+
+## Typesetting
+
+With Tectonic, Python, ReportLab and pypdf, run from the repository root
+
+~~~sh
+tectonic paper/erdos49.tex
+python3 paper/layout.py paper/erdos49.pdf output/pdf/erdos49.pdf
+~~~
+
+The paper covers Notes 1–4. Notes 5 and 6 contain the additional short- and long-interval arguments.

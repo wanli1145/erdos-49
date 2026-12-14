@@ -13,3 +13,9 @@
 !checks/*.cpp
 !checks/*.txt
 !formal/reduction-*.json
+!paper/
+!paper/erdos49.tex
+!paper/layout.py
+!output/
+!output/pdf/
+!output/pdf/erdos49.pdf
