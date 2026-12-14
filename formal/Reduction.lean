@@ -345,3 +345,224 @@ theorem erdos49_maximum_form :
       exact hinc a b ha hb hab
 
 #print axioms erdos49_maximum_form
+
+/-- The local condition on sequences suffices for the global bound. -/
+theorem erdos49_block_sequence :
+    (∀ (k : ℕ) (c : Fin (k + 1) → ℕ), StrictMono c → (∀ i, 2 ≤ c i ∧ ¬ Nat.Prime (c i)) → (∀ i j, i < j → Nat.totient (c i) < Nat.totient (c j)) → k + 1 + Nat.primeCounting (Nat.totient (c 0)) ≤ Nat.primeCounting (c (Fin.last k))) → (∀ (N : ℕ), 2 ≤ N → ∀ (A : Finset ℕ), (∀ (a : ℕ), a ∈ A → 1 ≤ a ∧ a ≤ N) → (∀ (a b : ℕ), a ∈ A → b ∈ A → a < b → Nat.totient a < Nat.totient b) → A.card ≤ Nat.primeCounting N) := by
+  intro hchain
+  apply erdos49_reduction.mpr
+  intro N a ha haN B hB hinc
+  by_cases hzero : B.card = 0
+  · rw [hzero, Nat.add_zero]
+    exact Nat.monotone_primeCounting haN
+  let k := B.card - 1
+  have hcard : B.card = k + 1 := by
+    dsimp [k]
+    omega
+  let c : Fin (k + 1) → ℕ := B.orderEmbOfFin hcard
+  have hmem : ∀ i, c i ∈ B := B.orderEmbOfFin_mem hcard
+  have hmono : StrictMono c := (B.orderEmbOfFin hcard).strictMono
+  have hcomp : ∀ i, 2 ≤ c i ∧ ¬ Nat.Prime (c i) := by
+    intro i
+    have hi := hB (c i) (hmem i)
+    exact ⟨le_trans ha (le_of_lt hi.1), hi.2.2.1⟩
+  have hphi : ∀ i j, i < j → Nat.totient (c i) < Nat.totient (c j) := by
+    intro i j hij
+    exact hinc (c i) (c j) (hmem i) (hmem j) (hmono hij)
+  have hfirst := Nat.monotone_primeCounting (hB (c 0) (hmem 0)).2.2.2
+  have hlast := Nat.monotone_primeCounting (hB (c (Fin.last k)) (hmem (Fin.last k))).2.1
+  have hbound := hchain k c hmono hcomp hphi
+  omega
+
+#print axioms erdos49_block_sequence
+
+/-- Injective prime representatives imply the global bound. -/
+theorem erdos49_matching_suffices :
+    (∀ (N : ℕ) (A : Finset ℕ), (∀ (a : ℕ), a ∈ A → 1 ≤ a ∧ a ≤ N) → (∀ (a b : ℕ), a ∈ A → b ∈ A → a < b → Nat.totient a < Nat.totient b) → ∃ f : ℕ → ℕ, Set.InjOn f (A : Set ℕ) ∧ ∀ a : ℕ, a ∈ A → Nat.Prime (f a) ∧ Nat.totient a < f a ∧ f a ≤ max a 2) → (∀ (N : ℕ), 2 ≤ N → ∀ (A : Finset ℕ), (∀ (a : ℕ), a ∈ A → 1 ≤ a ∧ a ≤ N) → (∀ (a b : ℕ), a ∈ A → b ∈ A → a < b → Nat.totient a < Nat.totient b) → A.card ≤ Nat.primeCounting N) := by
+  intro assignment N hn A hA hi
+  obtain ⟨g, hg, hspec⟩ := assignment N A hA hi
+  rw [← Nat.primesLE_card_eq_primeCounting]
+  apply Finset.card_le_card_of_injOn g
+  · intro x hx
+    have hxA := (hA x hx).2
+    have hxg := (hspec x hx).2.2
+    exact Nat.mem_primesLE.mpr ⟨by omega, (hspec x hx).1⟩
+  · exact hg
+
+#print axioms erdos49_matching_suffices
+
+/-- Each selected prime before a nonprime lies below or at its totient. -/
+theorem erdos49_prefix_primes :
+    ∀ (A : Finset ℕ) (c : ℕ), c ∈ A → ¬ Nat.Prime c → (∀ (a b : ℕ), a ∈ A → b ∈ A → a < b → Nat.totient a < Nat.totient b) → ((A.filter Nat.Prime).filter (fun p => p ≤ c)).card ≤ ((Finset.range (Nat.totient c + 1)).filter Nat.Prime).card := by
+  intro A c hc hnc hi
+  apply Finset.card_le_card
+  intro p hp
+  obtain ⟨hmem,hpc⟩ := Finset.mem_filter.mp hp
+  obtain ⟨hpA,hpP⟩ := Finset.mem_filter.mp hmem
+  have hne : p ≠ c := by
+    intro he
+    subst p
+    exact hnc hpP
+  have h := hi p c hpA hc (by omega)
+  rw [Nat.totient_prime hpP] at h
+  exact Finset.mem_filter.mpr ⟨Finset.mem_range.mpr (by omega),hpP⟩
+
+#print axioms erdos49_prefix_primes
+
+/-- The global bound forces a prime inside every composite window. -/
+theorem erdos49_singleton :
+    (∀ (N : ℕ), 2 ≤ N → ∀ (A : Finset ℕ), (∀ (a : ℕ), a ∈ A → 1 ≤ a ∧ a ≤ N) → (∀ (a b : ℕ), a ∈ A → b ∈ A → a < b → Nat.totient a < Nat.totient b) → A.card ≤ Nat.primeCounting N) → (∀ (c : ℕ), 2 ≤ c → ¬ Nat.Prime c → ∃ q : ℕ, Nat.Prime q ∧ Nat.totient c < q ∧ q < c) := by
+  intro h c hc hn
+  have hlt := Nat.totient_lt c (by omega)
+  have ha : 2 ≤ Nat.totient c := by
+    have hpos := Nat.totient_pos.mpr (show 0 < c from by omega)
+    have hne : Nat.totient c ≠ 1 := by
+      intro he
+      have ht := Nat.totient_eq_one_iff.mp he
+      have hc2 : c ≠ 2 := by
+        intro h2
+        apply hn
+        rw [h2]
+        exact Nat.prime_two
+      omega
+    omega
+  have hb : Nat.primeCounting (Nat.totient c) + 1 ≤ Nat.primeCounting c := by
+    have hh := erdos49_reduction.mp h c (Nat.totient c) ha (le_of_lt hlt) ({c} : Finset ℕ)
+    rw [Finset.card_singleton] at hh
+    apply hh
+    · intro x hx
+      have he := Finset.mem_singleton.mp hx
+      subst x
+      exact ⟨hlt, le_rfl, hn, le_rfl⟩
+    · intro x y hx hy hxy
+      have he := Finset.mem_singleton.mp hx
+      have he' := Finset.mem_singleton.mp hy
+      omega
+  rw [← Nat.primesLE_card_eq_primeCounting, ← Nat.primesLE_card_eq_primeCounting] at hb
+  obtain ⟨q,hq,hnq⟩ := Finset.exists_mem_notMem_of_card_lt_card hb
+  obtain ⟨hle,hp⟩ := Nat.mem_primesLE.mp hq
+  have hne : q ≠ c := by
+    intro he
+    subst q
+    exact hn hp
+  have hu : ¬ q ≤ Nat.totient c := fun hle' => hnq (Nat.mem_primesLE.mpr ⟨hle',hp⟩)
+  exact ⟨q,hp,by omega,by omega⟩
+
+#print axioms erdos49_singleton
+
+/-- Conversely, the global bound gives prime representatives via increasing ranks. -/
+theorem erdos49_matching_necessary :
+    (∀ (N : ℕ), 2 ≤ N → ∀ (A : Finset ℕ), (∀ (a : ℕ), a ∈ A → 1 ≤ a ∧ a ≤ N) → (∀ (a b : ℕ), a ∈ A → b ∈ A → a < b → Nat.totient a < Nat.totient b) → A.card ≤ Nat.primeCounting N) → (∀ (N : ℕ) (A : Finset ℕ), (∀ (a : ℕ), a ∈ A → 1 ≤ a ∧ a ≤ N) → (∀ (a b : ℕ), a ∈ A → b ∈ A → a < b → Nat.totient a < Nat.totient b) → ∃ f : ℕ → ℕ, Set.InjOn f (A : Set ℕ) ∧ ∀ a : ℕ, a ∈ A → Nat.Prime (f a) ∧ Nat.totient a < f a ∧ f a ≤ max a 2) := by
+  intro globalBound N A hA hinc
+  let seg (z x : ℕ) := A.filter (fun t => z ≤ t ∧ t ≤ x)
+  let starts (x : ℕ) := A.filter (fun t => t ≤ x)
+  let score (z x : ℕ) := Nat.primeCounting (Nat.totient z) + (seg z x).card
+  let rank (x : ℕ) := (starts x).sup (fun z => score z x)
+  have hlo : ∀ x : ℕ, x ∈ A → Nat.primeCounting (Nat.totient x) < rank x := by
+    intro x hx
+    have h1 : x ∈ seg x x := Finset.mem_filter.mpr ⟨hx,le_rfl,le_rfl⟩
+    have h2 : x ∈ starts x := Finset.mem_filter.mpr ⟨hx,le_rfl⟩
+    have h3 := Finset.card_pos.mpr (show (seg x x).Nonempty from ⟨x,h1⟩)
+    have h4 : score x x ≤ rank x := Finset.le_sup (f := fun z => score z x) h2
+    unfold score at h4
+    omega
+  have hhi : ∀ x : ℕ, x ∈ A → rank x ≤ Nat.primeCounting (max x 2) := by
+    intro x _hx
+    apply Finset.sup_le
+    intro z hz
+    obtain ⟨hzA,hzx⟩ := Finset.mem_filter.mp hz
+    have hsep : ∀ p : ℕ, p ∈ Nat.primesLE (Nat.totient z) → p < z := by
+      intro p hp
+      obtain ⟨hpz,hpr⟩ := Nat.mem_primesLE.mp hp
+      have h2 := hpr.two_le
+      have h3 := Nat.totient_le z
+      exact lt_of_le_of_lt hpz (Nat.totient_lt z (by omega))
+    have hd : Disjoint (Nat.primesLE (Nat.totient z)) (seg z x) := by
+      apply Finset.disjoint_left.mpr
+      intro p hp ht
+      exact (not_lt_of_ge (Finset.mem_filter.mp ht).2.1) (hsep p hp)
+    have h := globalBound (max x 2) (le_max_right x 2)
+      (Nat.primesLE (Nat.totient z) ∪ seg z x)
+    rw [Finset.card_union_of_disjoint hd, Nat.primesLE_card_eq_primeCounting] at h
+    apply h
+    · intro t ht
+      rcases Finset.mem_union.mp ht with hp | hs
+      · have hl := hsep t hp
+        exact ⟨(Nat.mem_primesLE.mp hp).2.pos,by omega⟩
+      · have hs' := Finset.mem_filter.mp hs
+        exact ⟨(hA t hs'.1).1,le_trans hs'.2.2 (le_max_left x 2)⟩
+    · intro p t hp ht hpt
+      rcases Finset.mem_union.mp hp with hpp | hps
+      · have hpr := Nat.mem_primesLE.mp hpp
+        have h2 := hpr.2.two_le
+        rw [Nat.totient_prime hpr.2]
+        rcases Finset.mem_union.mp ht with htp | hts
+        · rw [Nat.totient_prime (Nat.mem_primesLE.mp htp).2]
+          omega
+        · obtain ⟨htA,hzt,_htx⟩ := Finset.mem_filter.mp hts
+          have htz : Nat.totient z ≤ Nat.totient t := by
+            rcases eq_or_lt_of_le hzt with he | hl
+            · rw [he]
+            · exact le_of_lt (hinc z t hzA htA hl)
+          have hle := hpr.1
+          omega
+      · obtain ⟨hpA,hzp,_hpx⟩ := Finset.mem_filter.mp hps
+        rcases Finset.mem_union.mp ht with htp | hts
+        · have hlt := hsep t htp
+          omega
+        · exact hinc p t hpA (Finset.mem_filter.mp hts).1 hpt
+  have step : ∀ x y : ℕ, x ∈ A → y ∈ A → x < y → rank x < rank y := by
+    intro x y hx hy hxy
+    have hpos := hlo y hy
+    suffices h : rank x ≤ rank y - 1 by omega
+    apply Finset.sup_le
+    intro z hz
+    obtain ⟨hzA,hzx⟩ := Finset.mem_filter.mp hz
+    have hzy : z ∈ starts y := Finset.mem_filter.mpr ⟨hzA,by omega⟩
+    have hcard : (seg z x).card < (seg z y).card := by
+      apply Finset.card_lt_card
+      constructor
+      · intro t ht
+        obtain ⟨htA,hzt,htx⟩ := Finset.mem_filter.mp ht
+        exact Finset.mem_filter.mpr ⟨htA,hzt,by omega⟩
+      · intro hsub
+        have hm : y ∈ seg z y := Finset.mem_filter.mpr ⟨hy,by omega,le_rfl⟩
+        exact (not_le_of_gt hxy) (Finset.mem_filter.mp (hsub hm)).2.2
+    have hle : score z y ≤ rank y := Finset.le_sup (f := fun u => score u y) hzy
+    unfold score at hle ⊢
+    omega
+  let g (x : ℕ) := Nat.nth Nat.Prime (rank x - 1)
+  have hgr : ∀ x : ℕ, x ∈ A → Nat.primeCounting (g x) = rank x := by
+    intro x hx
+    have hp := Nat.prime_nth_prime (rank x - 1)
+    have he := Nat.primeCounting'_nth_eq (rank x - 1)
+    have hpos := hlo x hx
+    unfold g Nat.primeCounting Nat.primeCounting'
+    rw [Nat.count_succ, ite_eq_left hp]
+    unfold Nat.primeCounting' at he
+    omega
+  refine ⟨g,?_,?_⟩
+  · intro x hx y hy he
+    have h1 := hgr x hx
+    have h2 := hgr y hy
+    rw [he] at h1
+    have h3 := step x y hx hy
+    have h4 := step y x hy hx
+    omega
+  · intro x hx
+    refine ⟨Nat.prime_nth_prime _,?_,?_⟩
+    · apply lt_of_not_ge
+      intro h
+      have hle := Nat.monotone_primeCounting h
+      rw [hgr x hx] at hle
+      exact (not_le_of_gt (hlo x hx)) hle
+    · apply le_of_not_gt
+      intro h
+      have hle := Nat.monotone_primeCounting' (show max x 2 + 1 ≤ g x from h)
+      change Nat.primeCounting (max x 2) ≤ Nat.primeCounting' (Nat.nth Nat.Prime (rank x - 1)) at hle
+      rw [Nat.primeCounting'_nth_eq] at hle
+      have hl := hlo x hx
+      have hu := hhi x hx
+      omega
+
+#print axioms erdos49_matching_necessary

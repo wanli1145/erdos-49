@@ -35,6 +35,31 @@ The Lean proof of sufficiency uses a direct injection. Send each prime to itself
 
 The fourth Lean theorem expands the definition of the strict maximum used in [Formal Conjectures](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/49.lean). The supremum is over the cardinalities of all admissible finite sets. Their sizes are bounded by the interval cardinality, and the cardinality of the primes through $N$ belongs to the set. These two facts show that the universal upper bound in this project is equivalent to the assertion that the supremum equals $\pi(N)$ for every $N\ge2$. The proof imports no conjecture or admitted theorem from that repository.
 
+## An equivalent assignment of distinct primes
+
+For each strict chain $A$, consider the requirement that there be an injection $g$ on its terms, taking prime values with
+
+$$
+\varphi(x)<g(x)\le\max(x,2) \qquad (x\in A).
+$$
+
+The maximum with $2$ accommodates $x=1$. This requirement for every chain is equivalent to $G$. One implication is immediate by counting the available primes for a chain through any $N\ge2$.
+
+For the other direction assume $G$. Number the primes from one. For each $x\in A$ set
+
+$$
+r(x)=\max_{\substack{z\in A\\z\le x}}
+\big(\pi(\varphi(z))+\#(A\cap[z,x])\big).
+$$
+
+Taking $z=x$ shows $r(x)>\pi(\varphi(x))$. For $x<y$ in $A$, a witness attaining the maximum at $x$ gains at least the term $y$ when the right endpoint becomes $y$. Thus the ranks strictly increase.
+
+To bound the ranks from above, prepend all primes through $\varphi(z)$ to $A\cap[z,x]$. These primes are below $z$ and their totients are less than $\varphi(z)$, including the vacuous case $z=1$. The new chain lies below or at $\max(x,2)$. Hence $G$ bounds every candidate rank by $\pi(\max(x,2))$. Taking $g(x)$ to be the prime of rank $r(x)$ gives the desired injection. In fact this choice preserves order. The Lean file checks both implications separately.
+
+The rank formula points to the missing inequality. Without assuming $G$, the same ranks still increase and exceed their lower limits. Proving the upper limits simultaneously for every chain would solve the problem. Using $G$ to prove them only establishes the equivalence.
+
+The additional checked declarations cover the implication from a sequence-indexed composite-block estimate, the bound on the number of selected primes preceding a nonprime, and the necessity of a prime in $(\varphi(c),c)$ for every composite $c$. The last statement assumes $G$. None of these proofs supplies the required primes for arbitrary $c$.
+
 ## Verification
 
 The checked file imports two Mathlib modules and Lean. From the repository root, with Lean and Lake installed, run
@@ -46,4 +71,4 @@ lake exe cache get
 lake env lean Reduction.lean
 ~~~
 
-We used Lean 4.36.0 and Mathlib revision `fc4f59e577feb1a4956671bc04ac18aaaf8cd842` from a prebuilt dependency tree. The four declarations use only the standard axioms of propositional extensionality, classical choice and quotient soundness. Their proof terms were also checked using the MathResearch 2.0 verifier and replayed from the [certificate bundle](../formal/reduction-certificate.json). Its [replay result](../formal/reduction-replay.json) explicitly leaves the main goal unproved. The analytic estimates in Notes 1–3 and 5–7 are written arguments.
+We used Lean 4.36.0 and Mathlib revision `fc4f59e577feb1a4956671bc04ac18aaaf8cd842` from a prebuilt dependency tree. The nine declarations use only the standard axioms of propositional extensionality, classical choice and quotient soundness. Their proof terms were also checked using the MathResearch 2.0 verifier and replayed from the [certificate bundle](../formal/reduction-certificate.json). Its [replay result](../formal/reduction-replay.json) explicitly leaves the main goal unproved. The analytic estimates in Notes 1–3 and 5–9 are written arguments.
