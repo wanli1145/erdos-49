@@ -23,10 +23,12 @@ struct PrefixMax {
     }
 };
 
-void insert_strict(vector<int>& tails,int t) {
+int insert_strict(vector<int>& tails,int t) {
     auto pos = std::lower_bound(tails.begin(),tails.end(),t);
+    const int length=1+int(pos-tails.begin());
     if (pos==tails.end()) tails.push_back(t);
     else *pos=t;
+    return length;
 }
 
 int main(int argc,char**argv) {
@@ -45,7 +47,7 @@ int main(int argc,char**argv) {
     int maxLeafExcess=0, lastPrime=0;
     insert_strict(all,phi[1]);
     for(int n=2;n<=N;++n) {
-        insert_strict(all,phi[n]);
+        int ending=insert_strict(all,phi[n]);
         if(int(all.size())!=pi[n]){
             std::cerr<<"First unequal prefix N="<<n<<"\n"; return 1;
         }
@@ -55,10 +57,17 @@ int main(int argc,char**argv) {
             // Max of pi(phi(first)) plus length over all composite
             // strict chains ending at n. Query before the update excludes ties.
             int score=1+std::max(pi[t],dp.below(t));
+            if(score!=ending) {
+                std::cerr<<"Composite DP and LIS endpoint disagree at "<<n<<"\n";
+                return 1;
+            }
             if(score>pi[n]){
                 std::cerr<<"Local inequality violated at "<<n<<"\n";return 1;
             }
-            if(score==pi[n]) {++ties;lastTie=n;}
+            if(score==pi[n]) {
+                ++ties;lastTie=n;
+                std::cout<<"Composite terminal tie at "<<n<<"\n";
+            }
             dp.record(t,score);
             // For each dyadic point, test whether a smaller aligned
             // interval is inside it using the exact prime-count table.
@@ -86,5 +95,11 @@ int main(int argc,char**argv) {
              <<"Dyadic points = "<<dyadicCount<<", leaves = strict dyadic LIS = "
              <<leaves<<", max nonnegative leaf excess = "<<maxLeafExcess<<"\n"
              <<"Empty prime-square windows = "<<emptySquares<<"\n";
+    if (N>=10000000) {
+        const int b=10000000;
+        const int s3=pi[b/2]+pi[b/4]+pi[b/8],s4=s3+pi[b/16];
+        std::cout<<"At B=10000000: pi(B)="<<pi[b]<<", S3="<<s3<<", S4="<<s4<<"\n";
+        if(pi[b]-s3!=36525 || pi[b]-s4!=-14461 || lastTie!=121) return 1;
+    }
     return 0;
 }

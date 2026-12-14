@@ -1,5 +1,10 @@
+Composite terminal tie at 4
+Composite terminal tie at 9
+Composite terminal tie at 25
+Composite terminal tie at 121
 All integer prefixes 2..10000000 passed
 pi(N) = f(N) = 664579, last prime = 9999991
 Composite endpoints matching pi(n) in local DP = 4, last such endpoint = 121
 Dyadic points = 737058, leaves = strict dyadic LIS = 597507, max nonnegative leaf excess = 0
 Empty prime-square windows = 0
+At B=10000000: pi(B)=664579, S3=628054, S4=679040
