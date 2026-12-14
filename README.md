@@ -18,7 +18,17 @@ The second-order upper bound also holds for nondecreasing chains by Note 3, §5.
 
 More precisely, if $L(b)$ is the strict maximum restricted to numbers $2^j p$ with $j\ge 1$ and $p$ an odd prime, the excess differs from $\max_{0\le b\le N}(L(b)-\pi(b))$ by $O(N^{1-10^{-5}})$. The proof gives an explicit formula for $L$ in terms of primes in dyadic intervals. The error can still contain a counterexample.
 
-## An exact result with restrictions
+## Keeping a set of density one
+
+[Note 8](notes/08-deletions.md) constructs **one set of composites** $S$ whose removal makes the maximum exactly $\pi(N)$ simultaneously for every $N\ge2$. We can keep all integers through twenty million. Writing $S(N)$ for the number removed through $N$,
+
+$$
+0\le S(N)-(f(N)-\pi(N))\ll N^{1-10^{-5}}.
+$$
+
+In particular $S(N)\le(2\log2+o(1))N/\log^2 N$. Except for finitely many terms, one may confine the deletions to twice a prime and $O_\varepsilon(N^{0.57+\varepsilon})$ nearly balanced semiprimes. This existence argument gives no explicit cutoff for the exceptions. The exact question requires that no removals be needed.
+
+## An effective result with restrictions
 
 [Note 7](notes/07-effective.md) proves equality for every cutoff on a restricted set, using explicit prime estimates and a finite calculation. One example allows **every integer through ten million**, all primes, the complete layers $2p,4p,8p$, every even square, and further layers $2^j p$ up to an explicit growing threshold. On these sets, every maximum chain for $N\ge121$ consists of a maximum prefix through $121$ followed by all subsequent primes. The example ending at $121$ makes this threshold sharp. General composites outside the permitted set remain an obstruction to the original problem.
 
@@ -31,6 +41,7 @@ More precisely, if $L(b)$ is the strict maximum restricted to numbers $2^j p$ wi
 5. [Short blocks](notes/05-short-blocks.md). A sufficiently large block ending at $x$ cannot have positive weight when its interval length lies between $x^{0.525}$ and $x/2$. The contribution of shorter positive blocks in one chain is $O_\varepsilon(N^{73/150+\varepsilon})$.
 6. [Long blocks](notes/06-long-blocks.md). We obtain an unconditional stabilization result under two explicit exclusions. A separate conditional theorem gives the same short-block bound for the entire unrestricted excess assuming three prime-pair asymptotics.
 7. [An effective theorem for every cutoff](notes/07-effective.md). Explicit assumptions, numerical margins and exact induction for the restricted set.
+8. [Deleting a sparse set of composites](notes/08-deletions.md). The deletions outside nearly balanced semiprimes and finite exceptions may be taken from any one prescribed dyadic layer.
 
 ## Reproducible finite checks
 
@@ -40,6 +51,7 @@ More precisely, if $L(b)$ is the strict maximum restricted to numbers $2^j p$ wi
 c++ -std=c++17 -O2 checks/check.cpp -o check49
 ./check49 20000000
 python3 checks/constants.py
+python3 checks/protected.py
 ~~~
 
 For every $2\le N\le 2\cdot 10^7$ the direct longest-increasing-subsequence calculation gives $f(N)=\pi(N)$. We also check the dyadic leaf formula against an independent strict subsequence calculation on the dyadic family. A prefix-maximum tree checks the local criterion by assigning each composite $n$ the score
@@ -70,4 +82,4 @@ tectonic paper/erdos49.tex
 python3 paper/layout.py paper/erdos49.pdf output/pdf/erdos49.pdf
 ~~~
 
-The paper covers Notes 1–4. Notes 5–7 contain the interval arguments and the effective restricted result.
+The paper covers Notes 1–4. Notes 5–8 contain the interval arguments, the effective restricted result and the density-one theorem.

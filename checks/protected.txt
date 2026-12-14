@@ -1,0 +1,10 @@
+cutoff 1000000 intervals 88965 leaves 69832 protected 13975
+r 1 remove every eligible endpoint 15589 remaining optimum 54243
+r 2 remove every eligible endpoint 8258 remaining optimum 61574
+r 3 remove every eligible endpoint 3172 remaining optimum 66660
+r 4 remove every eligible endpoint 781 remaining optimum 69051
+r 5 remove every eligible endpoint 60 remaining optimum 69772
+r 6 remove every eligible endpoint 0 remaining optimum 69832
+r 7 remove every eligible endpoint 0 remaining optimum 69832
+r 8 remove every eligible endpoint 0 remaining optimum 69832
+remove every unprotected leaf, remaining optimum 13975
