@@ -45,6 +45,7 @@ In particular $S(N)\le(2\log2+o(1))N/\log^2 N$. Except for finitely many terms, 
 7. [An effective theorem for every cutoff](notes/07-effective.md). Explicit assumptions, numerical margins and exact induction for the restricted set.
 8. [Deleting a sparse set of composites](notes/08-deletions.md). The deletions outside nearly balanced semiprimes and finite exceptions may be taken from any one prescribed dyadic layer.
 9. [Matching composites to primes around squares](notes/09-windows.md). Two finite-range results and a necessary pattern for any counterexample in that range.
+10. [Minimal failures and sparse extensions](notes/10-obstructions.md). In the family of Note 7 augmented with every prime square, the excess equals the number of empty prime-square windows through the cutoff.
 
 ## Reproducible finite checks
 
@@ -85,4 +86,4 @@ tectonic paper/erdos49.tex
 python3 paper/layout.py paper/erdos49.pdf output/pdf/erdos49.pdf
 ~~~
 
-The paper covers Notes 1–4. Notes 5–9 cover the interval arguments, density-one theorem, and effective restricted results.
+The paper covers Notes 1–4. Later results appear in the numbered research notes.

@@ -35,3 +35,10 @@ assert sum(F(17**i,factorial(i)) for i in range(40))>20_000_000
 assert F(".04")*4400/16 > 2+F(36525,4400)
 assert hi*32 < 23 and 4*23**3 < 2**16
 print("Note 9 numerical margins passed")
+
+# Note 10. Two remaining margins after paying for the original sparse family.
+assert F(".42") * 2**16 > 2 * 23**3
+assert F(".03") * 2**32 > 2 * 45**3
+assert hi * 64 < 45
+assert (F(".83") * 16 - 1 - F(".51")) * 4400 > 2 * 17**3
+print("Note 10 numerical margins passed")
