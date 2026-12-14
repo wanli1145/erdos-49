@@ -1,0 +1,18 @@
+Composite terminal tie 4
+Composite terminal tie 9
+Composite terminal tie 25
+Composite terminal tie 121
+Through 20000000  f = pi = 1270607  sum_phi = 121585426956250  ties = 4
+Through 100000000  f = pi = 5761455  sum_phi = 3039635516365908  ties = 4
+Through 1000000000  f = pi = 50847534  sum_phi = 303963551173008414  ties = 4
+Through 2000000000  f = pi = 98222287  sum_phi = 1215854204348393714  ties = 4
+Through 3000000000  f = pi = 144449537  sum_phi = 2735671958790395608  ties = 4
+Through 4000000000  f = pi = 189961812  sum_phi = 4863416815073589704  ties = 4
+Through 4200000000  f = pi = 198996103  sum_phi = 5361917038724855496  ties = 4
+Through 5000000000  f = pi = 234954223  sum_phi = 7599088774469767072  ties = 4
+Through 6000000000  f = pi = 279545368  sum_phi = 10942687833564150102  ties = 4
+Through 7000000000  f = pi = 323804352  sum_phi = 14894213996277344636  ties = 4
+Through 8000000000  f = pi = 367783654  sum_phi = 19453667261886930466  ties = 4
+Through 9000000000  f = pi = 411523195  sum_phi = 24621047626175360040  ties = 4
+Through 10000000000  f = pi = 455052511  sum_phi = 30396355092886216366  ties = 4
+All prefixes 2..10000000000 passed

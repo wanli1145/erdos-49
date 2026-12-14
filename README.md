@@ -6,6 +6,8 @@ For $N\ge 2$, let $f(N)$ be the largest size of a subset of $\{1,\ldots,N\}$ on 
 
 [Read the six-page working paper](output/pdf/erdos49.pdf) · [TeX source](paper/erdos49.tex) · [Lean proofs](formal/Reduction.lean)
 
+**Full-prefix computation.** [Note 18](notes/18-computation.md) reports $f(N)=\pi(N)$ at **every** cutoff from $2$ through $10^{10}$. Only $4,9,25,121$ are composite endpoints of chains reaching the optimum at their own cutoff in this range. Combining the scan with [Note 17](notes/17-interval.md) and published prime-gap data, any counterexample up to $4\cdot10^{18}$ must contain a subblock of at least 3030 selected composites in an interval $((\sqrt x-1)^2,x]$. The search for unrestricted counterexamples above $10^{10}$ remains open.
+
 ## Main estimate
 
 The working proof below gives the unrestricted strict bound
@@ -32,7 +34,7 @@ In particular $S(N)\le(2\log2+o(1))N/\log^2 N$. Except for finitely many terms, 
 
 [Note 7](notes/07-effective.md) proves equality for every cutoff on a restricted set, using explicit prime estimates and a finite calculation. One example allows **every integer through ten million**, all primes, the complete layers $2p,4p,8p$, every even square, and further layers $2^j p$ up to an explicit growing threshold. On these sets, every maximum chain for $N\ge121$ consists of a maximum prefix through $121$ followed by all subsequent primes. The example ending at $121$ makes this threshold sharp. General composites outside the permitted set remain an obstruction to the original problem.
 
-[Note 9](notes/09-windows.md) uses the [published Oppermann computation of Sorenson and Webster](https://doi.org/10.1007/s40993-024-00589-4). Up to $N=4.97025\cdot10^{27}$, the primes remain maximal if we allow all integers through ten million, the indicated layers and **all perfect powers**. Another consequence excludes every singleton composite obstruction in that range. A violation requires at least two selected composites outside the base family in one of the cells $[m^2,m(m+1))$ or $[m(m+1),(m+1)^2)$. This uses external verification of prime intervals. Our unrestricted finite check is much smaller.
+[Note 9](notes/09-windows.md) uses the [published Oppermann computation of Sorenson and Webster](https://doi.org/10.1007/s40993-024-00589-4). Up to $N=4.97025\cdot10^{27}$, the primes remain maximal if we allow all integers through ten million, the indicated layers and **all perfect powers**. Another consequence excludes every singleton composite obstruction in that range. A violation requires at least two selected composites outside the base family in one of the cells $[m^2,m(m+1))$ or $[m(m+1),(m+1)^2)$. This uses external verification of prime intervals. [Note 18](notes/18-computation.md) increases the arbitrary initial segment in Note 7 to $2^{32}$ for all cutoffs. Up to $4\cdot10^{18}$ the enlarged family can simultaneously include every perfect power, the neighbors of every square and any 3000 further composites.
 
 ## Research notes
 
@@ -53,8 +55,13 @@ In particular $S(N)\le(2\log2+o(1))N/\log^2 N$. Except for finitely many terms, 
 15. [Averaging prime pairs](notes/15-pairs.md). A criterion for a strict decrease in the second-order coefficient and an unconditional saving of $cN/\log^K N$ below the full dyadic count for some fixed $K>2$.
 16. [Retaining all prime squares](notes/16-density.md). On a set of natural density one containing every prime square the excess is exactly the empty-window count. The deletion error improves to $O(N^{29/40})$.
 17. [A subinterval test and 3030 terms near an endpoint](notes/17-interval.md). Lean checks the equivalence. A separate computation and published prime-gap data force at least 3030 terms in $((\sqrt x-1)^2,x]$ in a minimal positive block ending at $10^{10}\le x\le4\cdot10^{18}$.
+18. [All integers through ten billion](notes/18-computation.md). All-prefix calculation, independent checks of selected statistics, and a larger effective family.
 
 ## Reproducible finite checks
+
+[Scan program](checks/scan.cpp) · [All-prefix log](checks/ten-billion.txt) · [Comparison run](checks/scan-reference.txt) · [Independent totals](checks/audit.txt) · [Reproduction commands](notes/18-computation.md)
+
+### Additional checks through twenty million
 
 [Source](checks/check.cpp) · [First run](checks/result.txt) · [Extended run](checks/twenty-million.txt) · [Rational bounds](checks/constants.py)
 
@@ -82,7 +89,7 @@ The precise upper-bound target is in [problem.json](problem.json). Primes attain
 - [Erdős Problems, entry 49](https://www.erdosproblems.com/49) contains several questions. [Formal Conjectures](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/49.lean) distinguishes the exact variant.
 - [Tao, *La Matematica* 3 (2024)](https://doi.org/10.1007/s44007-024-00115-z) proves the asymptotic statement even with ties allowed. Sections 2–4 introduce the ratio classes, the arithmetic decomposition and the obstacles from prime gaps and pairs. We build on those ideas.
 - [Yi Yu, December 2026, preprint](https://zenodo.org/records/24706106) studies stabilization for restricted cofactors. See also the [aiXiv index](https://aixiv.online/problems/erdos-49). A restricted stabilization theorem permits a finite initial excess.
-- [Public computation log](https://thsis.org/board/1167) reports equality through $4.2\cdot10^9$. This is an external report which we have not independently reproduced.
+- [Public computation log](https://thsis.org/board/1167) reports equality through $4.2\cdot10^9$. Our separate scan covers that range and extends to ten billion. We have not audited the external code.
 
 This is a targeted literature check through 2026-12-15 (China time). It cannot exclude unpublished work or establish novelty.
 

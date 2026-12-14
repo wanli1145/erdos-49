@@ -1,0 +1,7 @@
+Composite terminal tie 4
+Composite terminal tie 9
+Composite terminal tie 25
+Composite terminal tie 121
+Through 20000000  f = pi = 1270607  sum_phi = 121585426956250  ties = 4
+All prefixes 2..20000000 passed
+All totients and tail updates matched reference
