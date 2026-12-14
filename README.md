@@ -20,10 +20,10 @@ More precisely, if $L(b)$ is the strict maximum restricted to numbers $2^j p$ wi
 
 ## Keeping a set of density one
 
-[Note 8](notes/08-deletions.md) constructs **one set of composites** $S$ whose removal makes the maximum exactly $\pi(N)$ simultaneously for every $N\ge2$. We can keep all integers through twenty million. Writing $S(N)$ for the number removed through $N$,
+[Note 8](notes/08-deletions.md) constructs **one set of composites** $S$ whose removal makes the maximum exactly $\pi(N)$ simultaneously for every $N\ge2$. The [sharper argument in Note 16](notes/16-density.md) can preserve every prime square as well, with excess exactly equal to the number of empty prime-square windows. For equality with the primes, also remove the empty-window squares. Writing $S(N)$ for the number removed through $N$,
 
 $$
-0\le S(N)-(f(N)-\pi(N))\ll N^{1-10^{-5}}.
+0\le S(N)-(f(N)-\pi(N))\ll N^{29/40}.
 $$
 
 In particular $S(N)\le(2\log2+o(1))N/\log^2 N$. Except for finitely many terms, one may confine the deletions to twice a prime and $O_\varepsilon(N^{0.57+\varepsilon})$ nearly balanced semiprimes. This existence argument gives no explicit cutoff for the exceptions. The exact question requires that no removals be needed.
@@ -51,6 +51,7 @@ In particular $S(N)\le(2\log2+o(1))N/\log^2 N$. Except for finitely many terms, 
 13. [A sharper dyadic reduction](notes/13-reduction.md). The unrestricted excess differs from the running dyadic excess by $O(N^{29/40})$.
 14. [Exponential sums for short blocks](notes/14-short.md). Counting sums of two prime factors sharpens the short-block exponent to $74493/154900+\varepsilon$.
 15. [Averaging prime pairs](notes/15-pairs.md). A criterion for a strict decrease in the second-order coefficient and an unconditional saving of $cN/\log^K N$ below the full dyadic count for some fixed $K>2$.
+16. [Retaining all prime squares](notes/16-density.md). On a set of natural density one containing every prime square the excess is exactly the empty-window count. The deletion error improves to $O(N^{29/40})$.
 
 ## Reproducible finite checks
 
