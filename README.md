@@ -19,6 +19,7 @@ More precisely, if $L(b)$ is the strict maximum restricted to numbers $2^j p$ wi
 1. [Concentration on a single large prime factor](notes/01-concentration.md). A uniform elementary lattice estimate for two large prime factors, including factors of similar size. It applies even to nondecreasing totient chains.
 2. [Local density away from two slopes](notes/02-local.md). Separates prime and dyadic terms from a sparser remainder.
 3. [The reduction and second-order bound](notes/03-envelope.md). Counts disjoint dyadic intervals and uses the last selected dyadic term to compare the entire strict chain with the primes.
+4. [The exact local criterion](notes/04-exact.md). Lean checks the equivalence with the original upper bound and the necessary prime-square condition. The analytic estimates have no Lean certificate.
 
 The precise upper-bound target is in [problem.json](problem.json). Primes attain the lower bound since $\varphi(p)=p-1$. A statement in Lean syntax by itself does not certify the theorem.
 

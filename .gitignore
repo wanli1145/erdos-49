@@ -12,3 +12,4 @@
 !checks/*.py
 !checks/*.cpp
 !checks/*.txt
+!formal/reduction-*.json
