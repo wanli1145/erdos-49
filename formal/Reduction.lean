@@ -300,3 +300,48 @@ theorem erdos49_restricted_squares :
       omega
 
 #print axioms erdos49_restricted_squares
+
+/-- Equivalence with the maximum in Formal Conjectures, with the definition expanded. -/
+theorem erdos49_maximum_form :
+    (∀ (N : ℕ), 2 ≤ N → ∀ (A : Finset ℕ), (∀ (a : ℕ), a ∈ A → 1 ≤ a ∧ a ≤ N) → (∀ (a b : ℕ), a ∈ A → b ∈ A → a < b → Nat.totient a < Nat.totient b) → A.card ≤ Nat.primeCounting N) ↔ (∀ (N : ℕ), 2 ≤ N → sSup (Set.ofPred (fun k : ℕ => ∃ A : Finset ℕ, A ⊆ Finset.Icc 1 N ∧ StrictMonoOn Nat.totient (A : Set ℕ) ∧ A.card = k)) = Nat.primeCounting N) := by
+  have hb : ∀ N : ℕ, BddAbove (Set.ofPred (fun k : ℕ => ∃ A : Finset ℕ, A ⊆ Finset.Icc 1 N ∧ StrictMonoOn Nat.totient (A : Set ℕ) ∧ A.card = k)) := by
+    intro N
+    refine ⟨(Finset.Icc 1 N).card, ?_⟩
+    intro k hk
+    obtain ⟨A,hA,hinc,he⟩ := hk
+    rw [← he]
+    exact Finset.card_le_card hA
+  constructor
+  · intro h N hN
+    have hp : Nat.primeCounting N ∈ Set.ofPred (fun k : ℕ => ∃ A : Finset ℕ, A ⊆ Finset.Icc 1 N ∧ StrictMonoOn Nat.totient (A : Set ℕ) ∧ A.card = k) := by
+      refine ⟨Nat.primesLE N, ?_, ?_, Nat.primesLE_card_eq_primeCounting N⟩
+      · intro p hp
+        have hpp := Nat.mem_primesLE.mp hp
+        exact Finset.mem_Icc.mpr ⟨hpp.2.pos,hpp.1⟩
+      · intro p hp q hq hpq
+        have hpp := (Nat.mem_primesLE.mp hp).2
+        have hqq := (Nat.mem_primesLE.mp hq).2
+        have h2 := hpp.two_le
+        rw [Nat.totient_prime hpp,Nat.totient_prime hqq]
+        omega
+    apply le_antisymm
+    · apply csSup_le ⟨Nat.primeCounting N,hp⟩
+      intro k hk
+      obtain ⟨A,hA,hinc,he⟩ := hk
+      rw [← he]
+      apply h N hN A
+      · intro a ha
+        exact Finset.mem_Icc.mp (hA ha)
+      · intro a b ha hb hab
+        exact hinc ha hb hab
+    · exact le_csSup (hb N) hp
+  · intro h N hN A hA hinc
+    rw [← h N hN]
+    apply le_csSup (hb N)
+    refine ⟨A,?_,?_,rfl⟩
+    · intro a ha
+      exact Finset.mem_Icc.mpr (hA a ha)
+    · intro a ha b hb hab
+      exact hinc a b ha hb hab
+
+#print axioms erdos49_maximum_form

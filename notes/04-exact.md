@@ -31,6 +31,10 @@ Replace $1$ by $2$ if needed. A chosen square $p^2$ rules out every prime in $I_
 
 The Lean proof of sufficiency uses a direct injection. Send each prime to itself, $1$ to $2$, and a selected prime square to a prime from its window. If two squares $p^2<q^2$ occur, then $p^2\le q(q-1)$. The same ordering of representatives follows for mixed pairs from strict increase of totients. This is where allowing general composites would need a new argument.
 
+## Matching the original maximum
+
+The fourth Lean theorem expands the definition of the strict maximum used in [Formal Conjectures](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/49.lean). The supremum is over the cardinalities of all admissible finite sets. Their sizes are bounded by the interval cardinality, and the cardinality of the primes through $N$ belongs to the set. These two facts show that the universal upper bound in this project is equivalent to the assertion that the supremum equals $\pi(N)$ for every $N\ge2$. The proof imports no conjecture or admitted theorem from that repository.
+
 ## Verification
 
 The checked file imports two Mathlib modules and Lean. From the repository root, with Lean and Lake installed, run
@@ -42,4 +46,4 @@ lake exe cache get
 lake env lean Reduction.lean
 ~~~
 
-We used Lean 4.36.0 and Mathlib revision `fc4f59e577feb1a4956671bc04ac18aaaf8cd842` from a prebuilt dependency tree. The three declarations use only the standard axioms of propositional extensionality, classical choice and quotient soundness. Their proof terms were also checked using the MathResearch 2.0 verifier and replayed from the [certificate bundle](../formal/reduction-certificate.json). Its [replay result](../formal/reduction-replay.json) explicitly leaves the main goal unproved. The analytic estimates in Notes 1–3 are written arguments.
+We used Lean 4.36.0 and Mathlib revision `fc4f59e577feb1a4956671bc04ac18aaaf8cd842` from a prebuilt dependency tree. The four declarations use only the standard axioms of propositional extensionality, classical choice and quotient soundness. Their proof terms were also checked using the MathResearch 2.0 verifier and replayed from the [certificate bundle](../formal/reduction-certificate.json). Its [replay result](../formal/reduction-replay.json) explicitly leaves the main goal unproved. The analytic estimates in Notes 1–3 and 5–7 are written arguments.
