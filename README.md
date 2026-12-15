@@ -18,14 +18,14 @@ $$
 
 The second-order upper bound also holds for nondecreasing chains by Note 3, §5. The exact question concerns strict chains only.
 
-More precisely, if $L(b)$ is the strict maximum restricted to numbers $2^j p$ with $j\ge 1$ and $p$ an odd prime, the excess differs from $\max_{0\le b\le N}(L(b)-\pi(b))$ by $O(N^{29/40})$ according to [Note 13](notes/13-reduction.md), improving the $O(N^{1-10^{-5}})$ in the six-page paper. The proof gives an explicit formula for $L$ in terms of primes in dyadic intervals. The error can still contain a counterexample.
+More precisely, if $L(b)$ is the strict maximum restricted to numbers $2^j p$ with $j\ge 1$ and $p$ an odd prime, the excess differs from $\max_{0\le b\le N}(L(b)-\pi(b))$ by $O(N^{29/40}/(\log N)^\delta)$, where $\delta=\log 2/(2\log 3)$. [Note 26](notes/26-logarithm.md) supplies the logarithmic saving over [Note 13](notes/13-reduction.md). The proof gives an explicit formula for $L$ in terms of primes in dyadic intervals. The error can still contain a counterexample.
 
 ## Keeping a set of density one
 
 [Note 8](notes/08-deletions.md) constructs **one set of composites** $S$ whose removal makes the maximum exactly $\pi(N)$ simultaneously for every $N\ge2$. The [sharper argument in Note 16](notes/16-density.md) can preserve every prime square as well, with excess exactly equal to the number of empty prime-square windows. For equality with the primes, also remove the empty-window squares. Writing $S(N)$ for the number removed through $N$,
 
 $$
-0\le S(N)-(f(N)-\pi(N))\ll N^{29/40}.
+0\le S(N)-(f(N)-\pi(N))\ll N^{29/40}/(\log N)^\delta.
 $$
 
 In particular $S(N)\le(2\log2+o(1))N/\log^2 N$. Except for finitely many terms, one may confine the deletions to twice a prime and $O_\varepsilon(N^{0.57+\varepsilon})$ nearly balanced semiprimes. This existence argument gives no explicit cutoff for the exceptions. The exact question requires that no removals be needed.
@@ -68,6 +68,7 @@ In particular $S(N)\le(2\log2+o(1))N/\log^2 N$. Except for finitely many terms, 
 23. [Averaging the shifts after Poisson summation](notes/23-average.md). The local saving becomes $4/27$ up to $\varepsilon$, and the total positive weight of the short blocks in a single chain is $O_\varepsilon(N^{1139/2700+\varepsilon})$.
 24. [A comparison model for the dyadic obstruction](notes/24-model.md). Two artificial sets have asymptotically matching counts for every specified admissible tuple but give bounded and unbounded running maxima respectively. This tests the information content of the estimates only.
 25. [A larger dyadic cutoff by cumulative counting](notes/25-cutoff.md). Using the entry point of the last layer replaces $\log\log n$ by $2\log\log n$ in the numerator of Note 6. The transition for the full count can be located to smaller order.
+26. [A logarithmic saving for odd integers](notes/26-logarithm.md). The error in the unrestricted reduction of Note 13 and the deletion bound of Note 16 both gain a factor $(\log N)^{\log 2/(2\log 3)}$.
 
 ## Reproducible finite checks
 
