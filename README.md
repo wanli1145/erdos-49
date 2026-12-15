@@ -57,6 +57,7 @@ In particular $S(N)\le(2\log2+o(1))N/\log^2 N$. Except for finitely many terms, 
 17. [A subinterval test and 3030 terms near an endpoint](notes/17-interval.md). Lean checks the equivalence. A separate computation and published prime-gap data force at least 3030 terms in $((\sqrt x-1)^2,x]$ in a minimal positive block ending at $10^{10}\le x\le4\cdot10^{18}$.
 18. [All integers through ten billion](notes/18-computation.md). All-prefix calculation, independent checks of selected statistics, and a larger effective family.
 19. [Changes of factors in short blocks](notes/19-adjacent.md). An elementary bound $k\ll h x^{-1/8}$ by counting consecutive steps, and a separate MathResearch 2.1 replay of five logical results.
+20. [Long semiprime chains](notes/20-semiprimes.md). An order-of-magnitude theorem for semiprimes and a construction of large terminal clusters with negative weight. A uniform saving beyond $1/6$ is impossible for arbitrary short blocks.
 
 ## Reproducible finite checks
 
