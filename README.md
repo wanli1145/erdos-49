@@ -61,6 +61,7 @@ In particular $S(N)\le(2\log2+o(1))N/\log^2 N$. Except for finitely many terms, 
 21. [Counting shifts with an exponent pair](notes/21-shifts.md). A midpoint identity and a one-dimensional exponential sum give a short-block saving of $641/4380$ up to $\varepsilon$.
 22. [Minimum width and a larger finite family](notes/22-width.md). A width constraint on every nonnegative block in a finite range, and a restricted equality through $4\cdot10^{18}$ that also permits products above $10^{10}$ of two primes with ratio at most $1.004$.
 23. [Averaging the shifts after Poisson summation](notes/23-average.md). The local saving becomes $4/27$ up to $\varepsilon$, and the total positive weight of the short blocks in a single chain is $O_\varepsilon(N^{1139/2700+\varepsilon})$.
+24. [A comparison model for the dyadic obstruction](notes/24-model.md). Two artificial sets have asymptotically matching counts for every specified admissible tuple but give bounded and unbounded running maxima respectively. This tests the information content of the estimates only.
 
 ## Reproducible finite checks
 
