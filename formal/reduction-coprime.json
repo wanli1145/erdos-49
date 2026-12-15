@@ -1,0 +1,30 @@
+{
+  "problem": {
+    "givens": [],
+    "keywords": "",
+    "question": "Classify the possible failures of coprimality in a narrow totient window. No chain order on the totients is assumed.",
+    "target": "∀ (a h n m : ℕ), h < a → h ^ 2 < 12 * a →\n  a ≤ Nat.totient n → a ≤ Nat.totient m → n < m → m ≤ a + h →\n  Nat.Coprime n m ∨ ∃ p : ℕ, Nat.Prime p ∧ n = p ^ 2 ∧ m = p * (p + 2) ∧\n    3 * p ≤ h ∧ 9 * a < h ^ 2",
+    "title": "Erdős 49 auxiliary lemma on common divisors"
+  },
+  "certificates": {
+    "Goal": {
+      "statement": "∀ (a h n m : ℕ), h < a → h ^ 2 < 12 * a →\n  a ≤ Nat.totient n → a ≤ Nat.totient m → n < m → m ≤ a + h →\n  Nat.Coprime n m ∨ ∃ p : ℕ, Nat.Prime p ∧ n = p ^ 2 ∧ m = p * (p + 2) ∧\n    3 * p ≤ h ∧ 9 * a < h ^ 2",
+      "proof": "intro a h n m hha hshort hn hm hnm hmend\nhave hd : ∀ (d z : ℕ), 0 < z → d < z → d ∣ z → Nat.totient z + d ≤ z := by\n  intro d z hz hdz hdv\n  have hs : insert z d.divisors ⊆ z.divisors := by\n    intro k hk\n    rcases Finset.mem_insert.mp hk with e | h\n    · rw [e]\n      exact Nat.mem_divisors.mpr ⟨dvd_refl z, by omega⟩\n    · exact Nat.divisors_subset_of_dvd (by omega) hdv h\n  have hx : z ∉ d.divisors := by\n    intro he\n    have := Nat.le_of_dvd (show 0 < d by\n      have := (Nat.mem_divisors.mp he).2\n      omega) (Nat.mem_divisors.mp he).1\n    omega\n  have hh := Finset.sum_le_sum_of_subset (f := Nat.totient) hs\n  rw [Finset.sum_insert hx, Nat.sum_totient, Nat.sum_totient] at hh\n  exact hh\nhave hodd : ∀ z : ℕ, a ≤ Nat.totient z → z ≤ a + h → ¬ 2 ∣ z := by\n  intro z hz hend he\n  obtain ⟨d, ed⟩ := he\n  have hzz := Nat.totient_le z\n  have hdef := hd d z (by omega) (by omega) ⟨2, by omega⟩\n  omega\nby_cases hcop : Nat.Coprime n m\n· exact Or.inl hcop\nright\nobtain ⟨p, hp, hpn, hpm⟩ := Nat.Prime.not_coprime_iff_dvd.mp hcop\nobtain ⟨u, rfl⟩ := hpn\nobtain ⟨v, rfl⟩ := hpm\nhave hp2 := hp.two_le\nhave huv := Nat.lt_of_mul_lt_mul_left hnm\nhave huodd : ¬ 2 ∣ u := fun e => hodd _ hn (by omega) (dvd_mul_of_dvd_right e p)\nhave hvodd : ¬ 2 ∣ v := fun e => hodd _ hm hmend (dvd_mul_of_dvd_right e p)\nhave hu2 : 2 ≤ u := by\n  by_contra hu\n  have eu : u = 1 := by omega\n  rw [eu, mul_one] at hn\n  have hle := Nat.totient_le p\n  have hl := Nat.mul_le_mul_left p (show 2 ≤ v by omega)\n  omega\nhave hstep : p * u + 2 * p ≤ p * v := by\n  have hx := Nat.mul_le_mul_left p (show u + 2 ≤ v by omega)\n  rw [Nat.mul_add, Nat.mul_comm p 2] at hx\n  exact hx\nhave hfirst := Nat.totient_lt (p * u) (by nlinarith)\nby_cases hdiv : p ∣ u\n· obtain ⟨t, et⟩ := hdiv\n  by_cases ht : t = 1\n  · rw [ht, mul_one] at et\n    subst u\n    have hw : 3 * p ≤ h := by\n      rw [← pow_two, Nat.totient_prime_pow hp (by decide)] at hn\n      rw [pow_one, Nat.mul_sub_left_distrib, Nat.mul_one] at hn\n      have hs : p ≤ p * p := by nlinarith\n      omega\n    have hw2 : 9 * a < h ^ 2 := by\n      nlinarith [Nat.mul_self_le_mul_self hw]\n    have he : v = p + 2 := by\n      by_contra he\n      have hl := Nat.mul_le_mul_left p (show p + 4 ≤ v by omega)\n      rw [Nat.mul_add, Nat.mul_comm p 4] at hl\n      have hh : 4 * p ≤ h := by omega\n      nlinarith [Nat.mul_self_le_mul_self hh]\n    exact ⟨p, hp, by rw [pow_two], by rw [he], hw, hw2⟩\n  · have ht2 : 2 ≤ t := by\n      by_contra hsmall\n      have hzero : t = 0 := by omega\n      rw [hzero, mul_zero] at et\n      omega\n    have hdv : p * p ∣ p * u := ⟨t, by rw [et, Nat.mul_assoc]⟩\n    have hdlt : p * p < p * u := by\n      apply Nat.mul_lt_mul_of_pos_left _ hp.pos\n      rw [et]\n      nlinarith\n    have hb := hd (p*p) (p*u) (by omega) hdlt hdv\n    have hl' := hd u (p*u) (by omega) (by nlinarith) (dvd_mul_left u p)\n    have hx : u + 2 * p ≤ h := by omega\n    have ht' := Nat.mul_self_le_mul_self hx\n    nlinarith [sq_nonneg ((u : ℤ) - 4 * p)]\n· have hphi := Nat.totient_lt u hu2\n  rw [Nat.totient_mul_of_prime_of_not_dvd hp hdiv] at hn\n  have hb := Nat.mul_le_mul_left (p - 1) (show Nat.totient u + 1 ≤ u by omega)\n  have hpu : a + p + u ≤ p * u + 1 := by\n    rw [Nat.mul_add, Nat.mul_one, Nat.sub_mul p 1 u, Nat.one_mul] at hb\n    have : u ≤ p * u := by nlinarith\n    omega\n  have hl : 3 * p + u ≤ h + 1 := by omega\n  have hlo : (3 * p + u) ^ 2 ≤ (h + 1) ^ 2 := Nat.pow_le_pow_left hl 2\n  nlinarith [sq_nonneg ((3:ℤ) * p - u)]",
+      "dependencies": [],
+      "used_ids": [],
+      "imports": [
+        "Mathlib.Data.Nat.Totient",
+        "Mathlib.Tactic.Linarith"
+      ],
+      "source_sha256": "28c2cc19a746d0afc68bf25b196e5ffeac517891143ae1f0c53df4736eee12c7",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "lean_version": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+      "mathlib_revision": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+    }
+  },
+  "status": "solved"
+}
