@@ -96,3 +96,17 @@ For the same exact target in [problem.json](../problem.json), the 2.1 branch rep
 | Fact_16 | No selected term is a prime in the open window of another selected term. |
 
 The first implication is now a certified route to the goal in the study. Its hypothesis, node 5, is still open. Fact_9 was recovered by local repair. Facts 6, 11 and 13 use closed proof submissions including the needed local equivalence, and Fact_16 is the earlier automatic result. The old matching route at node 8 still uses a bounded quantifier unsupported by the engine's statement parser. [Reduction.lean](../formal/Reduction.lean) contains the separately checked matching argument with expanded quantifiers. The main target has no certificate.
+
+### Update after the matching reduction
+
+The [six-certificate bundle](../formal/reduction-sequence.json) retains the five certificates above and adds Fact_19. Its [independent replay](../formal/reduction-sequence-replay.json) checks the statements and axiom sets against the unchanged target. The two verified implications on the active route are now
+
+$$
+\text{distinct prime representatives for composite sequences (18)}
+\ \Longrightarrow\ \text{sequence inequality (5)}
+\ \Longrightarrow\ \text{original upper bound (1)}.
+$$
+
+Fact_19 proves the first arrow. Suppose each term $c_i$ of a strict composite sequence can be assigned a different prime $q_i$ satisfying $\varphi(c_i)<q_i\le c_i$. Then all representatives lie in $(\varphi(c_1),c_k]$. Their image together with all primes through $\varphi(c_1)$ is a disjoint union inside the primes through $c_k$. Taking cardinalities gives the inequality. Fact_6 proves the second arrow.
+
+The existence assertion (18) is still unproved. Indeed the original upper bound would itself imply it by restricting the matching argument of [Note 4](04-exact.md) to composites. The certificate isolates the precise assumption required by this route. The six checks overlap earlier work and do not establish the main goal.
