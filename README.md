@@ -58,6 +58,8 @@ In particular $S(N)\le(2\log2+o(1))N/\log^2 N$. Except for finitely many terms, 
 18. [All integers through ten billion](notes/18-computation.md). All-prefix calculation, independent checks of selected statistics, and a larger effective family.
 19. [Changes of factors in short blocks](notes/19-adjacent.md). An elementary bound $k\ll h x^{-1/8}$ by counting consecutive steps, and a separate MathResearch 2.1 replay of five logical results.
 20. [Long semiprime chains](notes/20-semiprimes.md). An order-of-magnitude theorem for semiprimes and a construction of large terminal clusters with negative weight. A uniform saving beyond $1/6$ is impossible for arbitrary short blocks.
+21. [Counting shifts with an exponent pair](notes/21-shifts.md). A midpoint identity and a one-dimensional exponential sum give a short-block saving of $641/4380$ up to $\varepsilon$.
+22. [Minimum width and a larger finite family](notes/22-width.md). A width constraint on every nonnegative block in a finite range, and a restricted equality through $4\cdot10^{18}$ that also permits products above $10^{10}$ of two primes with ratio at most $1.004$.
 
 ## Reproducible finite checks
 
