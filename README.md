@@ -95,6 +95,8 @@ with the inner maximum taken as zero if empty. This is the largest $\pi(\varphi(
 
 The [separate automatic certificate](formal/reduction-excluded.json) proves that no prime strictly between a selected integer's totient and that integer can occur in the same chain. Its [kernel replay](formal/reduction-excluded-replay.json) checks that fact alone. This disjointness does not assign distinct omitted primes to distinct composites.
 
+The [MathResearch 2.2 bundle](formal/reduction-22.json) rechecks six certificates from 2.1 and adds four. Facts 14, 15 and 8 give a counting argument conditional on distinct prime representatives. Fact 17 handles a chain with exactly one nonprime $c$ provided that $(\varphi(c),c]$ contains a prime. The [strict replay](formal/reduction-22-replay.json) accepts all ten certificates and leaves the exact goal open. These formalizations overlap [Note 4](notes/04-exact.md). The missing step is to prove that the representatives always exist.
+
 The precise upper-bound target is in [problem.json](problem.json). Primes attain the lower bound since $\varphi(p)=p-1$. A statement in Lean syntax by itself does not certify the theorem.
 
 ## Prior work and scope

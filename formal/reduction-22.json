@@ -1,0 +1,224 @@
+{
+  "problem": {
+    "givens": [
+      "Tao (2024) proves an asymptotic upper bound even for nondecreasing chains. This does not establish the target. Never assume an unproved prime gap bound.",
+      "A useful strategy is to partition by selected primes. A chain of composites c1 < ... < ck forces omission of primes in (φ(c1),ck] when this is a contiguous block. Seek a sufficient local inequality, a way to prove it, or a direct proof.",
+      "For p prime, φ(p²)=p²−p. The exact statement requires a prime strictly between p²−p and p² for every prime p. This is a necessary condition and not known to be sufficient."
+    ],
+    "keywords": "Erdos 49 primes maximal strictly increasing Euler totient prime gaps",
+    "question": "For every integer N ≥ 2 and A ⊆ {1,...,N} on which the Euler totient is strictly increasing in the natural order, prove |A| ≤ π(N), or find a counterexample. The primes attain π(N). The target is exact, for every N.",
+    "target": "∀ (N : ℕ), 2 ≤ N → ∀ (A : Finset ℕ), (∀ (a : ℕ), a ∈ A → 1 ≤ a ∧ a ≤ N) → (∀ (a b : ℕ), a ∈ A → b ∈ A → a < b → Nat.totient a < Nat.totient b) → A.card ≤ Nat.primeCounting N",
+    "title": "Erdős #49 — exact maximality of the primes for strictly increasing totients"
+  },
+  "certificates": {
+    "Fact_6": {
+      "statement": "(∀ (k : ℕ) (c : Fin (k + 1) → ℕ), StrictMono c → (∀ i, 2 ≤ c i ∧ ¬ Nat.Prime (c i)) → (∀ i j, i < j → Nat.totient (c i) < Nat.totient (c j)) → k + 1 + Nat.primeCounting (Nat.totient (c 0)) ≤ Nat.primeCounting (c (Fin.last k))) → (∀ (N : ℕ), 2 ≤ N → ∀ (A : Finset ℕ), (∀ (a : ℕ), a ∈ A → 1 ≤ a ∧ a ≤ N) → (∀ (a b : ℕ), a ∈ A → b ∈ A → a < b → Nat.totient a < Nat.totient b) → A.card ≤ Nat.primeCounting N)",
+      "proof": "have localEq : (∀ (N : ℕ), 2 ≤ N → ∀ (A : Finset ℕ), (∀ (a : ℕ), a ∈ A → 1 ≤ a ∧ a ≤ N) → (∀ (a b : ℕ), a ∈ A → b ∈ A → a < b → Nat.totient a < Nat.totient b) → A.card ≤ Nat.primeCounting N) ↔ (∀ (N a : ℕ), 2 ≤ a → a ≤ N → ∀ (B : Finset ℕ), (∀ (x : ℕ), x ∈ B → a < x ∧ x ≤ N ∧ ¬ Nat.Prime x ∧ a ≤ Nat.totient x) → (∀ (x y : ℕ), x ∈ B → y ∈ B → x < y → Nat.totient x < Nat.totient y) → Nat.primeCounting a + B.card ≤ Nat.primeCounting N) := by\n    constructor\n    · intro globalBound N a ha haN B hB hinc\n      have hd : Disjoint (Nat.primesLE a) B := by\n        apply Finset.disjoint_left.mpr\n        intro x hx hy\n        exact (hB x hy).2.2.1 (Nat.mem_primesLE.mp hx).2\n      have H := globalBound N (le_trans ha haN) (Nat.primesLE a ∪ B)\n      rw [Finset.card_union_of_disjoint hd, Nat.primesLE_card_eq_primeCounting] at H\n      apply H\n      · intro x hx\n        rcases Finset.mem_union.mp hx with hp | hb\n        · have h := Nat.mem_primesLE.mp hp\n          have hx2 := h.2.two_le\n          exact ⟨by omega, le_trans h.1 haN⟩\n        · have h := hB x hb\n          exact ⟨by omega, h.2.1⟩\n      · intro x y hx hy hxy\n        rcases Finset.mem_union.mp hx with hxp | hxb\n        · have hp := Nat.mem_primesLE.mp hxp\n          have h2 := hp.2.two_le\n          rw [Nat.totient_prime hp.2]\n          rcases Finset.mem_union.mp hy with hyp | hyb\n          · rw [Nat.totient_prime (Nat.mem_primesLE.mp hyp).2]\n            omega\n          · have h := (hB y hyb).2.2.2\n            have hh := hp.1\n            omega\n        · rcases Finset.mem_union.mp hy with hyp | hyb\n          · have h := (hB x hxb).1\n            have hh := (Nat.mem_primesLE.mp hyp).1\n            omega\n          · exact hinc x y hxb hyb hxy\n    · intro block N\n      refine Nat.strongRecOn N ?_\n      intro n ih hn A hA hinc\n      by_cases hsmall : n = 2\n      · subst n\n        have hpi : Nat.primeCounting 2 = 1 := by decide\n        rw [hpi]\n        apply Finset.card_le_one.mpr\n        intro x hx y hy\n        have h1 := hA x hx\n        have h2 := hA y hy\n        have h3 : Nat.totient x = 1 := Nat.totient_eq_one_iff.mpr (by omega)\n        have h4 : Nat.totient y = 1 := Nat.totient_eq_one_iff.mpr (by omega)\n        have h5 := hinc x y hx hy\n        have h6 := hinc y x hy hx\n        omega\n      by_cases hp : Nat.Prime n\n      · have hprev := ih (n-1) (by omega) (by omega) (A.erase n)\n        have hprevCard : (A.erase n).card ≤ Nat.primeCounting (n-1) := by\n          apply hprev\n          · intro x hx\n            have h := Finset.mem_erase.mp hx\n            have hxA := hA x h.2\n            omega\n          · intro x y hx hy\n            exact hinc x y (Finset.mem_of_mem_erase hx) (Finset.mem_of_mem_erase hy)\n        have hpi : Nat.primeCounting n = Nat.primeCounting (n-1) + 1 := by\n          have hn' : n-1+1 = n := by omega\n          have hp' : Nat.Prime (n-1+1) := by simpa [hn'] using hp\n          have h := Nat.primesLE_succ (n-1)\n          rw [ite_eq_left hp'] at h\n          have he := congrArg Finset.card h\n          rw [Finset.card_insert_of_notMem (Nat.notMem_primesLE (n-1)), hn', Nat.primesLE_card_eq_primeCounting, Nat.primesLE_card_eq_primeCounting] at he\n          exact he\n        by_cases he : n ∈ A\n        · rw [Finset.card_erase_of_mem he] at hprevCard\n          omega\n        · rw [Finset.erase_eq_of_notMem he] at hprevCard\n          omega\n      let S := insert 2 (A.filter Nat.Prime)\n      have h2 : 2 ∈ S := Finset.mem_insert_self 2 (A.filter Nat.Prime)\n      obtain ⟨a, ha, hmax⟩ := Finset.exists_max_image S (fun i => i) ⟨2,h2⟩\n      have hal : 2 ≤ a := hmax 2 h2\n      have ha' : a = 2 ∨ a ∈ A ∧ Nat.Prime a := by simpa [S] using ha\n      have hau : a < n := by\n        rcases ha' with hh | hh\n        · omega\n        · have ht := (hA a hh.1).2\n          have hne : a ≠ n := by\n            intro he\n            apply hp\n            rw [← he]\n            exact hh.2\n          omega\n      have hleft : (A.filter (fun x => x ≤ a)).card ≤ Nat.primeCounting a := by\n        apply ih a hau hal\n        · intro x hx\n          have h := Finset.mem_filter.mp hx\n          exact ⟨(hA x h.1).1, h.2⟩\n        · intro x y hx hy\n          exact hinc x y (Finset.mem_filter.mp hx).1 (Finset.mem_filter.mp hy).1\n      have hright : Nat.primeCounting a + (A.filter (fun x => ¬ x ≤ a)).card ≤ Nat.primeCounting n := by\n        apply block n a hal (le_of_lt hau)\n        · intro x hx\n          have h := Finset.mem_filter.mp hx\n          have hxa : a < x := lt_of_not_ge h.2\n          refine ⟨hxa, (hA x h.1).2, ?_, ?_⟩\n          · intro hxprime\n            have hxS : x ∈ S := Finset.mem_insert_of_mem (Finset.mem_filter.mpr ⟨h.1, hxprime⟩)\n            exact (not_le_of_gt hxa) (hmax x hxS)\n          · rcases ha' with hh | hh\n            · have hpos := Nat.totient_pos.mpr (show 0 < x from by omega)\n              have hne : Nat.totient x ≠ 1 := by\n                intro he\n                have he' := Nat.totient_eq_one_iff.mp he\n                omega\n              omega\n            · have hi := hinc a x hh.1 h.1 hxa\n              rw [Nat.totient_prime hh.2] at hi\n              omega\n        · intro x y hx hy\n          exact hinc x y (Finset.mem_filter.mp hx).1 (Finset.mem_filter.mp hy).1\n      have he := Finset.card_filter_add_card_filter_not (s := A) (fun x => x ≤ a)\n      omega\nintro hchain\napply localEq.mpr\nintro N a ha haN B hB hinc\nby_cases hzero : B.card = 0\n· rw [hzero, Nat.add_zero]\n  exact Nat.monotone_primeCounting haN\nlet k := B.card - 1\nhave hcard : B.card = k + 1 := by\n  dsimp [k]\n  omega\nlet c : Fin (k + 1) → ℕ := B.orderEmbOfFin hcard\nhave hmem : ∀ i, c i ∈ B := B.orderEmbOfFin_mem hcard\nhave hmono : StrictMono c := (B.orderEmbOfFin hcard).strictMono\nhave hcomp : ∀ i, 2 ≤ c i ∧ ¬ Nat.Prime (c i) := by\n  intro i\n  have hi := hB (c i) (hmem i)\n  exact ⟨le_trans ha (le_of_lt hi.1), hi.2.2.1⟩\nhave hphi : ∀ i j, i < j → Nat.totient (c i) < Nat.totient (c j) := by\n  intro i j hij\n  exact hinc (c i) (c j) (hmem i) (hmem j) (hmono hij)\nhave hfirst := Nat.monotone_primeCounting (hB (c 0) (hmem 0)).2.2.2\nhave hlast := Nat.monotone_primeCounting (hB (c (Fin.last k)) (hmem (Fin.last k))).2.1\nhave hbound := hchain k c hmono hcomp hphi\nomega",
+      "dependencies": [],
+      "used_ids": [],
+      "imports": [
+        "Mathlib.Data.Nat.Totient",
+        "Mathlib.NumberTheory.PrimeCounting"
+      ],
+      "source_sha256": "c0826ce7a96bf03d6361e7c22836d69c26028d358915fb48c27e797ec28a48c5",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "lean_version": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+      "mathlib_revision": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+    },
+    "Fact_8": {
+      "statement": "(∀ (N : ℕ) (A : Finset ℕ), (∀ (a : ℕ), a ∈ A → 1 ≤ a ∧ a ≤ N) → (∀ (a b : ℕ), a ∈ A → b ∈ A → a < b → Nat.totient a < Nat.totient b) → ∃ f : ℕ → ℕ, Set.InjOn f (↑A : Set ℕ) ∧ ∀ a ∈ A, Nat.Prime (f a) ∧ Nat.totient a < f a ∧ f a ≤ max a 2) → (∀ (N : ℕ), 2 ≤ N → ∀ (A : Finset ℕ), (∀ (a : ℕ), a ∈ A → 1 ≤ a ∧ a ≤ N) → (∀ (a b : ℕ), a ∈ A → b ∈ A → a < b → Nat.totient a < Nat.totient b) → A.card ≤ Nat.primeCounting N)",
+      "proof": "exact fact_15 fact_14",
+      "dependencies": [
+        {
+          "id": 14,
+          "statement": "∀ (N : ℕ) (A : Finset ℕ) (f : ℕ → ℕ), Set.InjOn f (↑A : Set ℕ) → (∀ a ∈ A, Nat.Prime (f a) ∧ f a ≤ N) → A.card ≤ Nat.primeCounting N",
+          "proof": "intro N A f hi hf\nrw [← Nat.primesLE_card_eq_primeCounting]\napply Finset.card_le_card_of_injOn f\n· intro x hx\n  exact Nat.mem_primesLE.mpr ⟨(hf x hx).2, (hf x hx).1⟩\n· exact hi"
+        },
+        {
+          "id": 15,
+          "statement": "(∀ (N : ℕ) (A : Finset ℕ) (f : ℕ → ℕ), Set.InjOn f (↑A : Set ℕ) → (∀ a ∈ A, Nat.Prime (f a) ∧ f a ≤ N) → A.card ≤ Nat.primeCounting N) → ((∀ (N : ℕ) (A : Finset ℕ), (∀ (a : ℕ), a ∈ A → 1 ≤ a ∧ a ≤ N) → (∀ (a b : ℕ), a ∈ A → b ∈ A → a < b → Nat.totient a < Nat.totient b) → ∃ f : ℕ → ℕ, Set.InjOn f (↑A : Set ℕ) ∧ ∀ a ∈ A, Nat.Prime (f a) ∧ Nat.totient a < f a ∧ f a ≤ max a 2) → (∀ (N : ℕ), 2 ≤ N → ∀ (A : Finset ℕ), (∀ (a : ℕ), a ∈ A → 1 ≤ a ∧ a ≤ N) → (∀ (a b : ℕ), a ∈ A → b ∈ A → a < b → Nat.totient a < Nat.totient b) → A.card ≤ Nat.primeCounting N))",
+          "proof": "intro count assignment N hn A hA hi\nobtain ⟨g, hg, hspec⟩ := assignment N A hA hi\napply count N A g hg\nintro x hx\nexact ⟨(hspec x hx).1, le_trans (hspec x hx).2.2 (max_le (hA x hx).2 hn)⟩"
+        }
+      ],
+      "used_ids": [
+        14,
+        15
+      ],
+      "imports": [
+        "Mathlib.Data.Nat.Totient",
+        "Mathlib.NumberTheory.PrimeCounting"
+      ],
+      "source_sha256": "6800b7218df2506352f3149ba516ec9a779adf50fd17f69f3e282e632300e649",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "lean_version": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+      "mathlib_revision": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+    },
+    "Fact_9": {
+      "statement": "∀ (A : Finset ℕ) (c : ℕ), c ∈ A → ¬ Nat.Prime c → (∀ (a b : ℕ), a ∈ A → b ∈ A → a < b → Nat.totient a < Nat.totient b) → ((A.filter Nat.Prime).filter (fun p => p ≤ c)).card ≤ ((Finset.range (Nat.totient c + 1)).filter Nat.Prime).card",
+      "proof": "intro A c hc hcomp hinc\napply Finset.card_le_card\nintro p hp\nsimp only [Finset.mem_filter, Finset.mem_range] at hp ⊢\nrcases hp with ⟨⟨hpA, hpp⟩, hpc⟩\nhave hne : p ≠ c := by\n  intro rfl\n  exact hcomp hpp\nhave hlt : p < c := lt_of_le_of_ne hpc hne\nhave h := hinc p c hpA hc hlt\nrw [Nat.totient_prime hpp] at h\nrefine ⟨?_, hpp⟩\nomega",
+      "dependencies": [],
+      "used_ids": [],
+      "imports": [
+        "Mathlib.Data.Nat.Totient",
+        "Mathlib.NumberTheory.PrimeCounting"
+      ],
+      "source_sha256": "0ff9d05c0165926e3bd1abe082aabd1ae28cb9f7e48037722e75b9ecc98d2ef0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "lean_version": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+      "mathlib_revision": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+    },
+    "Fact_11": {
+      "statement": "(∀ (N : ℕ), 2 ≤ N → ∀ (A : Finset ℕ), (∀ (a : ℕ), a ∈ A → 1 ≤ a ∧ a ≤ N) → (∀ (a b : ℕ), a ∈ A → b ∈ A → a < b → Nat.totient a < Nat.totient b) → A.card ≤ Nat.primeCounting N) → (∀ (p : ℕ), Nat.Prime p → ∃ q : ℕ, Nat.Prime q ∧ p ^ 2 - p < q ∧ q < p ^ 2)",
+      "proof": "have localEq : (∀ (N : ℕ), 2 ≤ N → ∀ (A : Finset ℕ), (∀ (a : ℕ), a ∈ A → 1 ≤ a ∧ a ≤ N) → (∀ (a b : ℕ), a ∈ A → b ∈ A → a < b → Nat.totient a < Nat.totient b) → A.card ≤ Nat.primeCounting N) ↔ (∀ (N a : ℕ), 2 ≤ a → a ≤ N → ∀ (B : Finset ℕ), (∀ (x : ℕ), x ∈ B → a < x ∧ x ≤ N ∧ ¬ Nat.Prime x ∧ a ≤ Nat.totient x) → (∀ (x y : ℕ), x ∈ B → y ∈ B → x < y → Nat.totient x < Nat.totient y) → Nat.primeCounting a + B.card ≤ Nat.primeCounting N) := by\n    constructor\n    · intro globalBound N a ha haN B hB hinc\n      have hd : Disjoint (Nat.primesLE a) B := by\n        apply Finset.disjoint_left.mpr\n        intro x hx hy\n        exact (hB x hy).2.2.1 (Nat.mem_primesLE.mp hx).2\n      have H := globalBound N (le_trans ha haN) (Nat.primesLE a ∪ B)\n      rw [Finset.card_union_of_disjoint hd, Nat.primesLE_card_eq_primeCounting] at H\n      apply H\n      · intro x hx\n        rcases Finset.mem_union.mp hx with hp | hb\n        · have h := Nat.mem_primesLE.mp hp\n          have hx2 := h.2.two_le\n          exact ⟨by omega, le_trans h.1 haN⟩\n        · have h := hB x hb\n          exact ⟨by omega, h.2.1⟩\n      · intro x y hx hy hxy\n        rcases Finset.mem_union.mp hx with hxp | hxb\n        · have hp := Nat.mem_primesLE.mp hxp\n          have h2 := hp.2.two_le\n          rw [Nat.totient_prime hp.2]\n          rcases Finset.mem_union.mp hy with hyp | hyb\n          · rw [Nat.totient_prime (Nat.mem_primesLE.mp hyp).2]\n            omega\n          · have h := (hB y hyb).2.2.2\n            have hh := hp.1\n            omega\n        · rcases Finset.mem_union.mp hy with hyp | hyb\n          · have h := (hB x hxb).1\n            have hh := (Nat.mem_primesLE.mp hyp).1\n            omega\n          · exact hinc x y hxb hyb hxy\n    · intro block N\n      refine Nat.strongRecOn N ?_\n      intro n ih hn A hA hinc\n      by_cases hsmall : n = 2\n      · subst n\n        have hpi : Nat.primeCounting 2 = 1 := by decide\n        rw [hpi]\n        apply Finset.card_le_one.mpr\n        intro x hx y hy\n        have h1 := hA x hx\n        have h2 := hA y hy\n        have h3 : Nat.totient x = 1 := Nat.totient_eq_one_iff.mpr (by omega)\n        have h4 : Nat.totient y = 1 := Nat.totient_eq_one_iff.mpr (by omega)\n        have h5 := hinc x y hx hy\n        have h6 := hinc y x hy hx\n        omega\n      by_cases hp : Nat.Prime n\n      · have hprev := ih (n-1) (by omega) (by omega) (A.erase n)\n        have hprevCard : (A.erase n).card ≤ Nat.primeCounting (n-1) := by\n          apply hprev\n          · intro x hx\n            have h := Finset.mem_erase.mp hx\n            have hxA := hA x h.2\n            omega\n          · intro x y hx hy\n            exact hinc x y (Finset.mem_of_mem_erase hx) (Finset.mem_of_mem_erase hy)\n        have hpi : Nat.primeCounting n = Nat.primeCounting (n-1) + 1 := by\n          have hn' : n-1+1 = n := by omega\n          have hp' : Nat.Prime (n-1+1) := by simpa [hn'] using hp\n          have h := Nat.primesLE_succ (n-1)\n          rw [ite_eq_left hp'] at h\n          have he := congrArg Finset.card h\n          rw [Finset.card_insert_of_notMem (Nat.notMem_primesLE (n-1)), hn', Nat.primesLE_card_eq_primeCounting, Nat.primesLE_card_eq_primeCounting] at he\n          exact he\n        by_cases he : n ∈ A\n        · rw [Finset.card_erase_of_mem he] at hprevCard\n          omega\n        · rw [Finset.erase_eq_of_notMem he] at hprevCard\n          omega\n      let S := insert 2 (A.filter Nat.Prime)\n      have h2 : 2 ∈ S := Finset.mem_insert_self 2 (A.filter Nat.Prime)\n      obtain ⟨a, ha, hmax⟩ := Finset.exists_max_image S (fun i => i) ⟨2,h2⟩\n      have hal : 2 ≤ a := hmax 2 h2\n      have ha' : a = 2 ∨ a ∈ A ∧ Nat.Prime a := by simpa [S] using ha\n      have hau : a < n := by\n        rcases ha' with hh | hh\n        · omega\n        · have ht := (hA a hh.1).2\n          have hne : a ≠ n := by\n            intro he\n            apply hp\n            rw [← he]\n            exact hh.2\n          omega\n      have hleft : (A.filter (fun x => x ≤ a)).card ≤ Nat.primeCounting a := by\n        apply ih a hau hal\n        · intro x hx\n          have h := Finset.mem_filter.mp hx\n          exact ⟨(hA x h.1).1, h.2⟩\n        · intro x y hx hy\n          exact hinc x y (Finset.mem_filter.mp hx).1 (Finset.mem_filter.mp hy).1\n      have hright : Nat.primeCounting a + (A.filter (fun x => ¬ x ≤ a)).card ≤ Nat.primeCounting n := by\n        apply block n a hal (le_of_lt hau)\n        · intro x hx\n          have h := Finset.mem_filter.mp hx\n          have hxa : a < x := lt_of_not_ge h.2\n          refine ⟨hxa, (hA x h.1).2, ?_, ?_⟩\n          · intro hxprime\n            have hxS : x ∈ S := Finset.mem_insert_of_mem (Finset.mem_filter.mpr ⟨h.1, hxprime⟩)\n            exact (not_le_of_gt hxa) (hmax x hxS)\n          · rcases ha' with hh | hh\n            · have hpos := Nat.totient_pos.mpr (show 0 < x from by omega)\n              have hne : Nat.totient x ≠ 1 := by\n                intro he\n                have he' := Nat.totient_eq_one_iff.mp he\n                omega\n              omega\n            · have hi := hinc a x hh.1 h.1 hxa\n              rw [Nat.totient_prime hh.2] at hi\n              omega\n        · intro x y hx hy\n          exact hinc x y (Finset.mem_filter.mp hx).1 (Finset.mem_filter.mp hy).1\n      have he := Finset.card_filter_add_card_filter_not (s := A) (fun x => x ≤ a)\n      omega\nintro h p hp\nhave h2 := hp.two_le\nhave hf : Nat.totient (p^2) = p * (p - 1) := by\n  simpa using Nat.totient_prime_pow_succ hp 1\nhave hn : ¬ Nat.Prime (p^2) := Nat.Prime.not_prime_pow (by decide)\nhave ha : 2 ≤ Nat.totient (p^2) := by\n  rw [hf]\n  have h1 : 1 ≤ p-1 := by omega\n  exact Nat.mul_le_mul h2 h1\nhave hp2 : 1 < p^2 := lt_of_lt_of_le ha (Nat.totient_le (p^2))\nhave hlt := Nat.totient_lt (p^2) hp2\nhave hb : Nat.primeCounting (Nat.totient (p^2)) + 1 ≤ Nat.primeCounting (p^2) := by\n  have hh := localEq.mp h (p^2) (Nat.totient (p^2)) ha (le_of_lt hlt) ({p^2} : Finset ℕ)\n  rw [Finset.card_singleton] at hh\n  apply hh\n  · intro x hx\n    have he := Finset.mem_singleton.mp hx\n    subst x\n    exact ⟨hlt, le_rfl, hn, le_rfl⟩\n  · intro x y hx hy hxy\n    have he := Finset.mem_singleton.mp hx\n    have he' := Finset.mem_singleton.mp hy\n    omega\nhave hphi : Nat.totient (p^2) = p^2 - p := by\n  rw [hf, Nat.mul_sub_left_distrib, Nat.mul_one, pow_two]\napply Classical.byContradiction\nintro hno\nhave hs : Nat.primesLE (p^2) ⊆ Nat.primesLE (Nat.totient (p^2)) := by\n  intro q hq\n  have hq' := Nat.mem_primesLE.mp hq\n  refine Nat.mem_primesLE.mpr ⟨?_, hq'.2⟩\n  have hne : q ≠ p^2 := by\n    intro he\n    apply hn\n    rw [← he]\n    exact hq'.2\n  have hle := hq'.1\n  apply le_of_not_gt\n  intro hgt\n  apply hno\n  exact ⟨q,hq'.2,by omega,by omega⟩\nhave hc := Finset.card_le_card hs\nrw [Nat.primesLE_card_eq_primeCounting, Nat.primesLE_card_eq_primeCounting] at hc\nomega",
+      "dependencies": [],
+      "used_ids": [],
+      "imports": [
+        "Mathlib.Data.Nat.Totient",
+        "Mathlib.NumberTheory.PrimeCounting"
+      ],
+      "source_sha256": "b4ba264c7011b5231b3ac0627bd6351dbf10eaf5fb7220a007730bc85b7acc5f",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "lean_version": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+      "mathlib_revision": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+    },
+    "Fact_13": {
+      "statement": "(∀ (N : ℕ), 2 ≤ N → ∀ (A : Finset ℕ), (∀ (a : ℕ), a ∈ A → 1 ≤ a ∧ a ≤ N) → (∀ (a b : ℕ), a ∈ A → b ∈ A → a < b → Nat.totient a < Nat.totient b) → A.card ≤ Nat.primeCounting N) → (∀ (c : ℕ), 2 ≤ c → ¬ Nat.Prime c → ∃ q : ℕ, Nat.Prime q ∧ Nat.totient c < q ∧ q < c)",
+      "proof": "have localEq : (∀ (N : ℕ), 2 ≤ N → ∀ (A : Finset ℕ), (∀ (a : ℕ), a ∈ A → 1 ≤ a ∧ a ≤ N) → (∀ (a b : ℕ), a ∈ A → b ∈ A → a < b → Nat.totient a < Nat.totient b) → A.card ≤ Nat.primeCounting N) ↔ (∀ (N a : ℕ), 2 ≤ a → a ≤ N → ∀ (B : Finset ℕ), (∀ (x : ℕ), x ∈ B → a < x ∧ x ≤ N ∧ ¬ Nat.Prime x ∧ a ≤ Nat.totient x) → (∀ (x y : ℕ), x ∈ B → y ∈ B → x < y → Nat.totient x < Nat.totient y) → Nat.primeCounting a + B.card ≤ Nat.primeCounting N) := by\n    constructor\n    · intro globalBound N a ha haN B hB hinc\n      have hd : Disjoint (Nat.primesLE a) B := by\n        apply Finset.disjoint_left.mpr\n        intro x hx hy\n        exact (hB x hy).2.2.1 (Nat.mem_primesLE.mp hx).2\n      have H := globalBound N (le_trans ha haN) (Nat.primesLE a ∪ B)\n      rw [Finset.card_union_of_disjoint hd, Nat.primesLE_card_eq_primeCounting] at H\n      apply H\n      · intro x hx\n        rcases Finset.mem_union.mp hx with hp | hb\n        · have h := Nat.mem_primesLE.mp hp\n          have hx2 := h.2.two_le\n          exact ⟨by omega, le_trans h.1 haN⟩\n        · have h := hB x hb\n          exact ⟨by omega, h.2.1⟩\n      · intro x y hx hy hxy\n        rcases Finset.mem_union.mp hx with hxp | hxb\n        · have hp := Nat.mem_primesLE.mp hxp\n          have h2 := hp.2.two_le\n          rw [Nat.totient_prime hp.2]\n          rcases Finset.mem_union.mp hy with hyp | hyb\n          · rw [Nat.totient_prime (Nat.mem_primesLE.mp hyp).2]\n            omega\n          · have h := (hB y hyb).2.2.2\n            have hh := hp.1\n            omega\n        · rcases Finset.mem_union.mp hy with hyp | hyb\n          · have h := (hB x hxb).1\n            have hh := (Nat.mem_primesLE.mp hyp).1\n            omega\n          · exact hinc x y hxb hyb hxy\n    · intro block N\n      refine Nat.strongRecOn N ?_\n      intro n ih hn A hA hinc\n      by_cases hsmall : n = 2\n      · subst n\n        have hpi : Nat.primeCounting 2 = 1 := by decide\n        rw [hpi]\n        apply Finset.card_le_one.mpr\n        intro x hx y hy\n        have h1 := hA x hx\n        have h2 := hA y hy\n        have h3 : Nat.totient x = 1 := Nat.totient_eq_one_iff.mpr (by omega)\n        have h4 : Nat.totient y = 1 := Nat.totient_eq_one_iff.mpr (by omega)\n        have h5 := hinc x y hx hy\n        have h6 := hinc y x hy hx\n        omega\n      by_cases hp : Nat.Prime n\n      · have hprev := ih (n-1) (by omega) (by omega) (A.erase n)\n        have hprevCard : (A.erase n).card ≤ Nat.primeCounting (n-1) := by\n          apply hprev\n          · intro x hx\n            have h := Finset.mem_erase.mp hx\n            have hxA := hA x h.2\n            omega\n          · intro x y hx hy\n            exact hinc x y (Finset.mem_of_mem_erase hx) (Finset.mem_of_mem_erase hy)\n        have hpi : Nat.primeCounting n = Nat.primeCounting (n-1) + 1 := by\n          have hn' : n-1+1 = n := by omega\n          have hp' : Nat.Prime (n-1+1) := by simpa [hn'] using hp\n          have h := Nat.primesLE_succ (n-1)\n          rw [ite_eq_left hp'] at h\n          have he := congrArg Finset.card h\n          rw [Finset.card_insert_of_notMem (Nat.notMem_primesLE (n-1)), hn', Nat.primesLE_card_eq_primeCounting, Nat.primesLE_card_eq_primeCounting] at he\n          exact he\n        by_cases he : n ∈ A\n        · rw [Finset.card_erase_of_mem he] at hprevCard\n          omega\n        · rw [Finset.erase_eq_of_notMem he] at hprevCard\n          omega\n      let S := insert 2 (A.filter Nat.Prime)\n      have h2 : 2 ∈ S := Finset.mem_insert_self 2 (A.filter Nat.Prime)\n      obtain ⟨a, ha, hmax⟩ := Finset.exists_max_image S (fun i => i) ⟨2,h2⟩\n      have hal : 2 ≤ a := hmax 2 h2\n      have ha' : a = 2 ∨ a ∈ A ∧ Nat.Prime a := by simpa [S] using ha\n      have hau : a < n := by\n        rcases ha' with hh | hh\n        · omega\n        · have ht := (hA a hh.1).2\n          have hne : a ≠ n := by\n            intro he\n            apply hp\n            rw [← he]\n            exact hh.2\n          omega\n      have hleft : (A.filter (fun x => x ≤ a)).card ≤ Nat.primeCounting a := by\n        apply ih a hau hal\n        · intro x hx\n          have h := Finset.mem_filter.mp hx\n          exact ⟨(hA x h.1).1, h.2⟩\n        · intro x y hx hy\n          exact hinc x y (Finset.mem_filter.mp hx).1 (Finset.mem_filter.mp hy).1\n      have hright : Nat.primeCounting a + (A.filter (fun x => ¬ x ≤ a)).card ≤ Nat.primeCounting n := by\n        apply block n a hal (le_of_lt hau)\n        · intro x hx\n          have h := Finset.mem_filter.mp hx\n          have hxa : a < x := lt_of_not_ge h.2\n          refine ⟨hxa, (hA x h.1).2, ?_, ?_⟩\n          · intro hxprime\n            have hxS : x ∈ S := Finset.mem_insert_of_mem (Finset.mem_filter.mpr ⟨h.1, hxprime⟩)\n            exact (not_le_of_gt hxa) (hmax x hxS)\n          · rcases ha' with hh | hh\n            · have hpos := Nat.totient_pos.mpr (show 0 < x from by omega)\n              have hne : Nat.totient x ≠ 1 := by\n                intro he\n                have he' := Nat.totient_eq_one_iff.mp he\n                omega\n              omega\n            · have hi := hinc a x hh.1 h.1 hxa\n              rw [Nat.totient_prime hh.2] at hi\n              omega\n        · intro x y hx hy\n          exact hinc x y (Finset.mem_filter.mp hx).1 (Finset.mem_filter.mp hy).1\n      have he := Finset.card_filter_add_card_filter_not (s := A) (fun x => x ≤ a)\n      omega\nintro h c hc hn\nhave hlt := Nat.totient_lt c (by omega)\nhave ha : 2 ≤ Nat.totient c := by\n  have hpos := Nat.totient_pos.mpr (show 0 < c from by omega)\n  have hne : Nat.totient c ≠ 1 := by\n    intro he\n    have ht := Nat.totient_eq_one_iff.mp he\n    have hc2 : c ≠ 2 := by\n      intro h2\n      apply hn\n      rw [h2]\n      exact Nat.prime_two\n    omega\n  omega\nhave hb : Nat.primeCounting (Nat.totient c) + 1 ≤ Nat.primeCounting c := by\n  have hh := localEq.mp h c (Nat.totient c) ha (le_of_lt hlt) ({c} : Finset ℕ)\n  rw [Finset.card_singleton] at hh\n  apply hh\n  · intro x hx\n    have he := Finset.mem_singleton.mp hx\n    subst x\n    exact ⟨hlt, le_rfl, hn, le_rfl⟩\n  · intro x y hx hy hxy\n    have he := Finset.mem_singleton.mp hx\n    have he' := Finset.mem_singleton.mp hy\n    omega\nrw [← Nat.primesLE_card_eq_primeCounting, ← Nat.primesLE_card_eq_primeCounting] at hb\nobtain ⟨q,hq,hnq⟩ := Finset.exists_mem_notMem_of_card_lt_card hb\nobtain ⟨hle,hp⟩ := Nat.mem_primesLE.mp hq\nhave hne : q ≠ c := by\n  intro he\n  subst q\n  exact hn hp\nhave hu : ¬ q ≤ Nat.totient c := fun hle' => hnq (Nat.mem_primesLE.mpr ⟨hle',hp⟩)\nexact ⟨q,hp,by omega,by omega⟩",
+      "dependencies": [],
+      "used_ids": [],
+      "imports": [
+        "Mathlib.Data.Nat.Totient",
+        "Mathlib.NumberTheory.PrimeCounting"
+      ],
+      "source_sha256": "21e20dad2bd232da194a631badc064aef3146c0d9c80ebe5093f5f62f464ae04",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "lean_version": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+      "mathlib_revision": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+    },
+    "Fact_14": {
+      "statement": "∀ (N : ℕ) (A : Finset ℕ) (f : ℕ → ℕ), Set.InjOn f (↑A : Set ℕ) → (∀ a ∈ A, Nat.Prime (f a) ∧ f a ≤ N) → A.card ≤ Nat.primeCounting N",
+      "proof": "intro N A f hi hf\nrw [← Nat.primesLE_card_eq_primeCounting]\napply Finset.card_le_card_of_injOn f\n· intro x hx\n  exact Nat.mem_primesLE.mpr ⟨(hf x hx).2, (hf x hx).1⟩\n· exact hi",
+      "dependencies": [],
+      "used_ids": [],
+      "imports": [
+        "Mathlib.Data.Nat.Totient",
+        "Mathlib.NumberTheory.PrimeCounting"
+      ],
+      "source_sha256": "c44f41609f5c2e2880e6b34efc4cdedf5a4f7292b0c90bcef077a876f64befd7",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "lean_version": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+      "mathlib_revision": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+    },
+    "Fact_15": {
+      "statement": "(∀ (N : ℕ) (A : Finset ℕ) (f : ℕ → ℕ), Set.InjOn f (↑A : Set ℕ) → (∀ a ∈ A, Nat.Prime (f a) ∧ f a ≤ N) → A.card ≤ Nat.primeCounting N) → ((∀ (N : ℕ) (A : Finset ℕ), (∀ (a : ℕ), a ∈ A → 1 ≤ a ∧ a ≤ N) → (∀ (a b : ℕ), a ∈ A → b ∈ A → a < b → Nat.totient a < Nat.totient b) → ∃ f : ℕ → ℕ, Set.InjOn f (↑A : Set ℕ) ∧ ∀ a ∈ A, Nat.Prime (f a) ∧ Nat.totient a < f a ∧ f a ≤ max a 2) → (∀ (N : ℕ), 2 ≤ N → ∀ (A : Finset ℕ), (∀ (a : ℕ), a ∈ A → 1 ≤ a ∧ a ≤ N) → (∀ (a b : ℕ), a ∈ A → b ∈ A → a < b → Nat.totient a < Nat.totient b) → A.card ≤ Nat.primeCounting N))",
+      "proof": "intro count assignment N hn A hA hi\nobtain ⟨g, hg, hspec⟩ := assignment N A hA hi\napply count N A g hg\nintro x hx\nexact ⟨(hspec x hx).1, le_trans (hspec x hx).2.2 (max_le (hA x hx).2 hn)⟩",
+      "dependencies": [],
+      "used_ids": [],
+      "imports": [
+        "Mathlib.Data.Nat.Totient",
+        "Mathlib.NumberTheory.PrimeCounting"
+      ],
+      "source_sha256": "0e0e920a7422576acceaf0684b736a5c4dc017155f186bf813e79385ed5f5c90",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "lean_version": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+      "mathlib_revision": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+    },
+    "Fact_16": {
+      "statement": "∀ (A : Finset ℕ),\n  (∀ (a b : ℕ), a ∈ A → b ∈ A → a < b → Nat.totient a < Nat.totient b) →\n  Disjoint A (A.biUnion (fun c => (Finset.Ioo (Nat.totient c) c).filter Nat.Prime))",
+      "proof": "intro A hmono\nrw [Finset.disjoint_left]\nintro p hpA hp\nsimp only [Finset.mem_biUnion, Finset.mem_filter, Finset.mem_Ioo] at hp\nrcases hp with ⟨c, hc, ⟨⟨hcp, hpc⟩, hpprime⟩⟩\nhave hlt := hmono p c hpA hc hpc\nrw [Nat.totient_prime hpprime] at hlt\nomega",
+      "dependencies": [],
+      "used_ids": [],
+      "imports": [
+        "Mathlib.Data.Nat.Totient",
+        "Mathlib.NumberTheory.PrimeCounting"
+      ],
+      "source_sha256": "f0c2b1ee669add5a681b0526297695dddd3475a08cc9b745ee6c3523a4df552c",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "lean_version": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+      "mathlib_revision": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+    },
+    "Fact_17": {
+      "statement": "∀ (N : ℕ), 2 ≤ N → ∀ (A : Finset ℕ) (c : ℕ),\n  (∀ (a : ℕ), a ∈ A → 1 ≤ a ∧ a ≤ N) →\n  (∀ (a b : ℕ), a ∈ A → b ∈ A → a < b → Nat.totient a < Nat.totient b) →\n  c ∈ A → ¬ Nat.Prime c →\n  (∀ a ∈ A, a = c ∨ Nat.Prime a) →\n  (∃ q : ℕ, Nat.Prime q ∧ Nat.totient c < q ∧ q ≤ c) →\n  A.card ≤ Nat.primeCounting N",
+      "proof": "intro N hn A c ha hi hc hnc hrest hw\nobtain ⟨q, hq, hlo, hle⟩ := hw\nhave hlt : q < c := by\n  apply lt_of_le_of_ne hle\n  intro he\n  rw [he] at hq\n  exact hnc hq\nhave hnot : q ∉ A := by\n  intro hm\n  apply Finset.disjoint_left.mp (fact_16 A hi) hm\n  exact Finset.mem_biUnion.mpr ⟨c, hc, Finset.mem_filter.mpr ⟨Finset.mem_Ioo.mpr ⟨hlo,hlt⟩,hq⟩⟩\nlet g := fun x : ℕ => if x = c then q else x\nhave hif : Set.InjOn g (↑A : Set ℕ) := by\n  intro x hx y hy he\n  change x ∈ A at hx\n  change y ∈ A at hy\n  dsimp [g] at he\n  by_cases hx' : x = c\n  · by_cases hy' : y = c\n    · exact hx'.trans hy'.symm\n    · rw [if_pos hx', if_neg hy'] at he\n      rw [← he] at hy\n      exact False.elim (hnot hy)\n  · by_cases hy' : y = c\n    · rw [if_neg hx', if_pos hy'] at he\n      rw [he] at hx\n      exact False.elim (hnot hx)\n    · rw [if_neg hx', if_neg hy'] at he\n      exact he\napply fact_14 N A g hif\nintro a hmem\ndsimp [g]\nby_cases h : a = c\n· rw [if_pos h]\n  exact ⟨hq, le_trans hle (ha c hc).2⟩\n· rw [if_neg h]\n  exact ⟨(hrest a hmem).resolve_left h, (ha a hmem).2⟩",
+      "dependencies": [
+        {
+          "id": 14,
+          "statement": "∀ (N : ℕ) (A : Finset ℕ) (f : ℕ → ℕ), Set.InjOn f (↑A : Set ℕ) → (∀ a ∈ A, Nat.Prime (f a) ∧ f a ≤ N) → A.card ≤ Nat.primeCounting N",
+          "proof": "intro N A f hi hf\nrw [← Nat.primesLE_card_eq_primeCounting]\napply Finset.card_le_card_of_injOn f\n· intro x hx\n  exact Nat.mem_primesLE.mpr ⟨(hf x hx).2, (hf x hx).1⟩\n· exact hi"
+        },
+        {
+          "id": 16,
+          "statement": "∀ (A : Finset ℕ),\n  (∀ (a b : ℕ), a ∈ A → b ∈ A → a < b → Nat.totient a < Nat.totient b) →\n  Disjoint A (A.biUnion (fun c => (Finset.Ioo (Nat.totient c) c).filter Nat.Prime))",
+          "proof": "intro A hmono\nrw [Finset.disjoint_left]\nintro p hpA hp\nsimp only [Finset.mem_biUnion, Finset.mem_filter, Finset.mem_Ioo] at hp\nrcases hp with ⟨c, hc, ⟨⟨hcp, hpc⟩, hpprime⟩⟩\nhave hlt := hmono p c hpA hc hpc\nrw [Nat.totient_prime hpprime] at hlt\nomega"
+        }
+      ],
+      "used_ids": [
+        14,
+        16
+      ],
+      "imports": [
+        "Mathlib.Data.Nat.Totient",
+        "Mathlib.NumberTheory.PrimeCounting"
+      ],
+      "source_sha256": "cfa8825339b75cbdbba7a7fb73ec3a6896170d379cc239016158ce6ff5f524fe",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "lean_version": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+      "mathlib_revision": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+    },
+    "Fact_19": {
+      "statement": "(∀ (k : ℕ) (c : Fin (k + 1) → ℕ), StrictMono c → (∀ i, 2 ≤ c i ∧ ¬ Nat.Prime (c i)) → (∀ i j, i < j → Nat.totient (c i) < Nat.totient (c j)) → ∃ q : Fin (k + 1) → ℕ, Function.Injective q ∧ ∀ i, Nat.Prime (q i) ∧ Nat.totient (c i) < q i ∧ q i ≤ c i) → (∀ (k : ℕ) (c : Fin (k + 1) → ℕ), StrictMono c → (∀ i, 2 ≤ c i ∧ ¬ Nat.Prime (c i)) → (∀ i j, i < j → Nat.totient (c i) < Nat.totient (c j)) → k + 1 + Nat.primeCounting (Nat.totient (c 0)) ≤ Nat.primeCounting (c (Fin.last k)))",
+      "proof": "intro rep k c hc hn hφ\nobtain ⟨q, hi, hq⟩ := rep k c hc hn hφ\nhave hmono : StrictMono (fun i => Nat.totient (c i)) := by\n  intro i j h\n  exact hφ i j h\nhave hlow : ∀ i, Nat.totient (c 0) < q i := by\n  intro i\n  exact lt_of_le_of_lt (hmono.monotone (Fin.zero_le i)) (hq i).2.1\nhave hupp : ∀ i, q i ≤ c (Fin.last k) := by\n  intro i\n  exact le_trans (hq i).2.2 (hc.monotone (Fin.le_last i))\nlet S := (Finset.univ : Finset (Fin (k+1))).image q\nhave hcard : S.card = k+1 := by\n  dsimp [S]\n  rw [Finset.card_image_of_injective _ hi, Finset.card_univ, Fintype.card_fin]\nhave hd : Disjoint S (Nat.primesLE (Nat.totient (c 0))) := by\n  apply Finset.disjoint_left.mpr\n  intro p hp hp'\n  obtain ⟨i, himem, he⟩ := Finset.mem_image.mp hp\n  exact (not_le.mpr (hlow i)) (le_trans (le_of_eq he) (Nat.mem_primesLE.mp hp').1)\nhave hs : S ∪ Nat.primesLE (Nat.totient (c 0)) ⊆ Nat.primesLE (c (Fin.last k)) := by\n  intro p hp\n  rcases Finset.mem_union.mp hp with h | h\n  · obtain ⟨i, himem, he⟩ := Finset.mem_image.mp h\n    subst p\n    exact Nat.mem_primesLE.mpr ⟨hupp i, (hq i).1⟩\n  · have hh := Nat.mem_primesLE.mp h\n    exact Nat.mem_primesLE.mpr ⟨le_trans hh.1 (le_trans (le_of_lt (hlow 0)) (hupp 0)), hh.2⟩\nhave total := Finset.card_le_card hs\nrw [Finset.card_union_of_disjoint hd, hcard, Nat.primesLE_card_eq_primeCounting, Nat.primesLE_card_eq_primeCounting] at total\nexact total",
+      "dependencies": [],
+      "used_ids": [],
+      "imports": [
+        "Mathlib.Data.Nat.Totient",
+        "Mathlib.NumberTheory.PrimeCounting"
+      ],
+      "source_sha256": "9e27389370da6573b413bfae0459481e9fa7e7966cf0d4b1ed9ef3b8a86a1b4c",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "lean_version": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+      "mathlib_revision": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+    }
+  },
+  "status": "paused"
+}
