@@ -36,6 +36,11 @@ In particular $S(N)\le(2\log2+o(1))N/\log^2 N$. Except for finitely many terms, 
 
 [Note 9](notes/09-windows.md) uses the [published Oppermann computation of Sorenson and Webster](https://doi.org/10.1007/s40993-024-00589-4). Up to $N=4.97025\cdot10^{27}$, the primes remain maximal if we allow all integers through ten million, the indicated layers and **all perfect powers**. Another consequence excludes every singleton composite obstruction in that range. A violation requires at least two selected composites outside the base family in one of the cells $[m^2,m(m+1))$ or $[m(m+1),(m+1)^2)$. This uses external verification of prime intervals. [Note 18](notes/18-computation.md) increases the arbitrary initial segment in Note 7 to $2^{32}$ for all cutoffs. Up to $4\cdot10^{18}$ the enlarged family can simultaneously include every perfect power, the neighbors of every square and any 3000 further composites.
 
+## Further results on the two obstructions
+
+* **Short blocks.** For $h=x-\varphi(c_1)<x^{0.525}$, [Note 23](notes/23-average.md) bounds the length of a composite block ending at $x$ by $O_\varepsilon(hx^{-4/27+\varepsilon})$. [Note 20](notes/20-semiprimes.md) shows that a saving beyond $1/6$ is impossible for this general class.
+* **Long blocks.** For any set containing the primes, [Note 25](notes/25-cutoff.md) excludes sufficiently large long blocks of nonnegative weight when its dyadic terms $n=2^jp$ eventually satisfy $2^j\le(\log n+2\log\log n-2)/(2\log 2)$. Other factorizations may be unrestricted here. With the additional semiprime exclusion in that note, the excess stabilizes. [Note 24](notes/24-model.md) concerns artificial sets and the limits of available counting arguments.
+
 ## Research notes
 
 1. [Concentration on a single large prime factor](notes/01-concentration.md). A uniform elementary lattice estimate for two large prime factors, including factors of similar size. It applies even to nondecreasing totient chains.
@@ -62,6 +67,7 @@ In particular $S(N)\le(2\log2+o(1))N/\log^2 N$. Except for finitely many terms, 
 22. [Minimum width and a larger finite family](notes/22-width.md). A width constraint on every nonnegative block in a finite range, and a restricted equality through $4\cdot10^{18}$ that also permits products above $10^{10}$ of two primes with ratio at most $1.004$.
 23. [Averaging the shifts after Poisson summation](notes/23-average.md). The local saving becomes $4/27$ up to $\varepsilon$, and the total positive weight of the short blocks in a single chain is $O_\varepsilon(N^{1139/2700+\varepsilon})$.
 24. [A comparison model for the dyadic obstruction](notes/24-model.md). Two artificial sets have asymptotically matching counts for every specified admissible tuple but give bounded and unbounded running maxima respectively. This tests the information content of the estimates only.
+25. [A larger dyadic cutoff by cumulative counting](notes/25-cutoff.md). Using the entry point of the last layer replaces $\log\log n$ by $2\log\log n$ in the numerator of Note 6. The transition for the full count can be located to smaller order.
 
 ## Reproducible finite checks
 
