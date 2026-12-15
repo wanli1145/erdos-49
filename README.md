@@ -70,6 +70,7 @@ In particular $S(N)\le(2\log2+o(1))N/\log^2 N$. Except for finitely many terms, 
 25. [A larger dyadic cutoff by cumulative counting](notes/25-cutoff.md). Using the entry point of the last layer replaces $\log\log n$ by $2\log\log n$ in the numerator of Note 6. The transition for the full count can be located to smaller order.
 26. [A logarithmic saving for odd integers](notes/26-logarithm.md). The error in the unrestricted reduction of Note 13 and the deletion bound of Note 16 both gain a factor $(\log N)^{\log 2/(2\log 3)}$.
 27. [Common prime factors in short windows](notes/27-coprime.md). If $h<a$ and $h^2<12a$, the only possible noncoprime pair among numbers through $a+h$ with totients at least $a$ has the form $p^2,p(p+2)$. The Lean-checked classification is separate from the main goal. Fact 22 closes the semiprime classification in the main reduction.
+28. [The contribution of equal totients](notes/28-ties.md). A formula for the difference between the weak and strict dyadic maxima, an estimate using prime pairs, and a comparison of the unrestricted maxima with error $O(G(N))$ from Note 26.
 
 ## Reproducible finite checks
 
